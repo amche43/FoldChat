@@ -40,4 +40,4 @@ chat.dispose()
 
 安装 Node.js 22 和 Microsoft Edge 后，在仓库根目录执行 `npm ci` 和 `npm run verify`。验证包含独立安装 SDK、类型检查和浏览器交互测试。
 
-SDK 随仓库提供，尚未发布到 npm。项目尚未指定开源许可证。第三方许可见 outputs 目录。
+SDK 随仓库提供，尚未发布到 npm。项目采用 [MIT 许可证](LICENSE)。第三方许可见 outputs 目录。

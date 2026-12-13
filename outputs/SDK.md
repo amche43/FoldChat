@@ -1,6 +1,6 @@
 # FoldChat SDK 0.7.1
 
-本地预览版。没有注册或发布到 npm。ESM，零第三方运行时依赖。需要 structuredClone、Web Crypto 和现代 JS 环境。测试环境 Node 22。尚未指定开源授权。
+本地预览版。没有注册或发布到 npm。ESM，零第三方运行时依赖。需要 structuredClone、Web Crypto 和现代 JS 环境。测试环境 Node 22。采用 MIT 许可证。
 
 ## 接入一个已有聊天界面
 

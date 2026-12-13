@@ -2,7 +2,7 @@
 
 [中文](SDK.md) · [Modules](Integration.en.md)
 
-Install the local package with `npm install ./foldchat-sdk-0.7.1.tgz` from the directory containing the archive. Alternatively import foldchat.mjs and modules/dom.mjs directly, keeping types/ and .d.mts files. ESM, no third-party runtime dependencies. Requires structuredClone and Web Crypto. Tested with Node 22. Unpublished, license pending.
+Install the local package with `npm install ./foldchat-sdk-0.7.1.tgz` from the directory containing the archive. Alternatively import foldchat.mjs and modules/dom.mjs directly, keeping types/ and .d.mts files. ESM, no third-party runtime dependencies. Requires structuredClone and Web Crypto. Tested with Node 22. Local package, MIT License.
 
 ~~~js
 import { core, createSession } from 'foldchat-sdk'

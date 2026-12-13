@@ -1,5 +1,6 @@
 {
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "build": "tsc --strict --target es2022 --moduleResolution bundler --declaration --emitDeclarationOnly --outDir outputs/types --skipLibCheck packages/index.ts packages/dom/index.ts && node build.mjs",

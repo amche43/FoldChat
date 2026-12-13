@@ -40,4 +40,4 @@ chat.dispose()
 
 With Node.js 22 and Microsoft Edge installed, run `npm ci` and `npm run verify` at the repository root. This includes a standalone SDK install, type checks and browser interaction tests.
 
-The SDK is bundled with the repository and unpublished on npm. No project license has been selected. Third-party notices are in outputs/.
+The SDK is bundled with the repository and unpublished on npm. Licensed under the [MIT License](LICENSE). Third-party notices are in outputs/.

@@ -41,4 +41,4 @@ FoldChat 让已有聊天产品把分散的问答整理成问题包，折叠后�
 
 阅读 [SDK](SDK.md) 和 [模块接入](Integration.md)。在源码根目录使用 Node 22 和 Edge，依次运行 `npm ci`、`npm run build`、`npm run check`、`npm run check:host`、`npm run test:consumer`、`npm test`。主界面见 app.ts，第二套接入见 notebook/host.ts，语言资源见 locale/。
 
-V0.9.3 随附 SDK 0.7.1。下一阶段准备双语发布资料。示例、帮助和发布介绍将同步提供中英文。尚未发布到 npm，公开授权待定。
+V0.9.3 随附 SDK 0.7.1。下一阶段准备双语发布资料。示例、帮助和发布介绍将同步提供中英文。尚未发布到 npm，采用 MIT 许可证。

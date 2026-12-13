@@ -1,6 +1,7 @@
 import fs from "node:fs";
 const dir = "work/sdk07";
 fs.mkdirSync(dir, { recursive: true });
+fs.copyFileSync("LICENSE", dir + "/LICENSE");
 const exports = {
   ".": { types: "./foldchat.d.mts", import: "./foldchat.mjs" },
 };
@@ -43,6 +44,7 @@ fs.writeFileSync(
       version: "0.7.1",
       type: "module",
       private: true,
+      license: "MIT",
       sideEffects: false,
       types: "./foldchat.d.mts",
       exports,
