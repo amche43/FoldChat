@@ -1,4 +1,4 @@
-# FoldChat V0.9.3 · 接入指南
+# FoldChat V1.0.0 · 接入指南
 
 [English](GettingStarted.en.md) · [SDK](SDK.md)
 

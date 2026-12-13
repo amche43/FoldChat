@@ -2,6 +2,8 @@
 
 # FoldChat
 
+[FoldChat v1.0.0](https://github.com/amche43/FoldChat/releases/tag/v1.0.0) · [MIT](LICENSE)
+
 把散落在长对话中的消息收进同一个问题包，保留原来的顺序。需要深入讨论时，从包里开一条分支，发送前查看将带入哪些消息。
 
 **[打开交互体验场](https://amche43.github.io/FoldChat/Playground.html)**　·　[完整聊天](https://amche43.github.io/FoldChat/FoldChat.html)　·　[星野手记](https://amche43.github.io/FoldChat/Notebook.html)　·　[设计说明](https://amche43.github.io/FoldChat/Design.html)

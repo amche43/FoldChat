@@ -1,4 +1,4 @@
-# FoldChat V0.9.3
+# FoldChat V1.0.0
 
 [Integration examples and benchmarks](GettingStarted.en.md)
 
@@ -41,4 +41,4 @@ Run npm ci and npm run verify in the source root to build, pack, install the SDK
 
 Read the [SDK guide](SDK.en.md) and [module guide](Integration.en.md). With Node 22 and Edge, run `npm ci`, `npm run build`, `npm run check`, `npm run check:host`, `npm run test:consumer` and `npm test` in the source root. See app.ts, notebook/host.ts and locale/ for both hosts and language resources.
 
-V0.9.3 ships with SDK 0.7.1. Bilingual release preparation is next. Examples, help and release materials will be maintained in English and Chinese. No npm release yet. MIT License.
+V1.0.0 ships with SDK 0.7.1. Examples, help and release materials will be maintained in English and Chinese. No npm release yet. MIT License.

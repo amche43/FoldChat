@@ -1,4 +1,4 @@
-# FoldChat V0.9.3 · Host integration
+# FoldChat V1.0.0 · Host integration
 
 [中文](GettingStarted.md) · [SDK](SDK.en.md)
 

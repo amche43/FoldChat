@@ -2,6 +2,8 @@ English · [简体中文](README.zh-CN.md)
 
 # FoldChat
 
+[FoldChat v1.0.0](https://github.com/amche43/FoldChat/releases/tag/v1.0.0) · [MIT](LICENSE)
+
 Group messages from different parts of a conversation without losing their place. Start a branch from the group and preview which messages will travel with your next question.
 
 **[Try the Playground](https://amche43.github.io/FoldChat/Playground-EN.html)**　·　[Full chat](https://amche43.github.io/FoldChat/FoldChat-EN.html)　·　[Night Notes](https://amche43.github.io/FoldChat/Notebook-EN.html)　·　[Design guide](https://amche43.github.io/FoldChat/Design-EN.html)
