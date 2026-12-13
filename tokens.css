@@ -1,0 +1,26 @@
+/* FoldChat 0.8 · apply to a host container with class fc-surface */
+.fc-surface {
+  --fc-paper: #fff;
+  --fc-ink: #202038;
+  --fc-muted: #65657b;
+  --fc-line: #e6e5f0;
+  --fc-surface: #f7f7fc;
+  --fc-soft: #efedff;
+  --fc-action: #5140c7;
+  --fc-branch: #007565;
+  --fc-bookmark: #9b5900;
+  --fc-corner: 14px;
+  --fc-shadow: 0 6px 24px #2820590c, 0 2px 5px #28205906;
+}
+.fc-surface.dark {
+  --fc-paper: #191925;
+  --fc-ink: #f3f2ff;
+  --fc-muted: #b0aec6;
+  --fc-line: #38374b;
+  --fc-surface: #222231;
+  --fc-soft: #332e55;
+  --fc-action: #bcb3ff;
+  --fc-branch: #66dbc9;
+  --fc-bookmark: #ffc773;
+  --fc-shadow: 0 6px 24px #0002;
+}

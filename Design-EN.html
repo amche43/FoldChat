@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FoldChat · Design 0.8</title>
+<style>/* FoldChat 0.8 · apply to a host container with class fc-surface */
+.fc-surface {
+  --fc-paper: #fff;
+  --fc-ink: #202038;
+  --fc-muted: #65657b;
+  --fc-line: #e6e5f0;
+  --fc-surface: #f7f7fc;
+  --fc-soft: #efedff;
+  --fc-action: #5140c7;
+  --fc-branch: #007565;
+  --fc-bookmark: #9b5900;
+  --fc-corner: 14px;
+  --fc-shadow: 0 6px 24px #2820590c, 0 2px 5px #28205906;
+}
+.fc-surface.dark {
+  --fc-paper: #191925;
+  --fc-ink: #f3f2ff;
+  --fc-muted: #b0aec6;
+  --fc-line: #38374b;
+  --fc-surface: #222231;
+  --fc-soft: #332e55;
+  --fc-action: #bcb3ff;
+  --fc-branch: #66dbc9;
+  --fc-bookmark: #ffc773;
+  --fc-shadow: 0 6px 24px #0002;
+}
+
+*{box-sizing:border-box}body{margin:auto;padding:0 5vw 60px;max-width:1150px;background:var(--fc-paper);color:var(--fc-ink);font:16px/1.65 system-ui,sans-serif}
+nav,nav strong,.tools{display:flex;align-items:center;gap:10px}nav{justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--fc-line)}nav strong{font-size:20px;letter-spacing:-.7px}nav svg{width:32px}
+button,summary{cursor:pointer}button{background:var(--fc-surface);color:inherit;border:1px solid var(--fc-line);padding:9px 14px;font:inherit;font-size:14px;border-radius:12px}
+h1{font-size:clamp(32px,5vw,60px);line-height:1.18;letter-spacing:-.045em;margin:14px 0}h2{margin:36px 0 15px;font-size:20px}p{color:var(--fc-muted);max-width:68ch}
+.kicker{margin-top:48px;letter-spacing:.14em;color:var(--fc-action);font:600 13px monospace}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.sample{border-radius:var(--fc-corner);overflow:hidden;border:1px solid var(--fc-line)}.sample div{background:var(--color);color:var(--fc-paper);padding:20px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}.sample code{font-size:13px}.sample p{padding:0 20px;font-size:14px}
+.pair{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;align-items:start}
+summary{background:var(--fc-soft);color:var(--fc-action);font-weight:650;padding:16px;border-radius:14px 0 14px 14px;position:relative;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+summary:after{content:"";position:absolute;top:0;right:0;width:16px;height:16px;background:var(--fc-action);border-bottom-left-radius:5px}
+details p{padding:0 16px;border-left:2px solid var(--fc-action)}.tree{padding:17px;background:var(--fc-surface);border-radius:14px}.tree div{color:var(--fc-branch);padding-left:18px}.tree b{color:var(--fc-bookmark);font-weight:500}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--fc-surface);padding:20px;border-radius:14px}a{color:var(--fc-action)}
+:lang(en) [lang=zh-CN],html[lang=zh-CN] [lang=en]{display:none}
+@media(max-width:720px){.grid,.pair{grid-template-columns:1fr}nav{flex-wrap:wrap}.tools{gap:4px}button{padding:8px}}
+</style><body class="fc-surface">
+<nav><strong><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none">
+<path fill="#5745D9" d="M2 10a8 8 0 0 1 8-8h16a8 8 0 0 1 8 8v13a8 8 0 0 1-8 8H14l-8 4v-5a8 8 0 0 1-4-7Z"/>
+<path fill="white" d="M9 9h19l-5 5H9zM9 17h15l-5 5H9z"/>
+<path fill="#A7A0FF" d="M9 9l5 5v9l-5 5z"/></svg>
+FoldChat</strong><div class="tools"><button id="lang">EN</button><button id="theme" aria-pressed="false"><span lang="zh-CN">深色模式</span><span lang="en">Dark mode</span></button></div></nav>
+<div class="kicker">FOLDCHAT / DESIGN 0.8</div>
+<h1><span lang="zh-CN">把对话折成可以重读的章节。</span><span lang="en">Fold a conversation into chapters.</span></h1>
+<p lang="zh-CN">对话气泡里的 F 由两道折线组成。问题包右上角沿用同一个折角，提醒你可以展开原文。</p><p lang="en">Two folds form the F in the speech bubble. The same turned corner marks a pack you can reopen to read the original messages.</p>
+<h2><span lang="zh-CN">01　颜色与用途</span><span lang="en">01　Color roles</span></h2>
+<div class="grid">
+<section class="sample" style="--color:var(--fc-action)"><div><strong>Action</strong><code></code></div><p lang="zh-CN">选中项、折叠入口、主要操作</p><p lang="en">Selection, folds and primary actions</p></section>
+<section class="sample" style="--color:var(--fc-branch)"><div><strong>Branch</strong><code></code></div><p lang="zh-CN">分支图标与父子连接线</p><p lang="en">Fork icons and branch connectors</p></section>
+<section class="sample" style="--color:var(--fc-bookmark)"><div><strong>Bookmark</strong><code></code></div><p lang="zh-CN">书签图标与已保存的位置</p><p lang="en">Bookmarks and saved positions</p></section>
+</div>
+<h2><span lang="zh-CN">02　试着展开问题包</span><span lang="en">02　Open a pack</span></h2>
+<div class="pair"><details><summary><span lang="zh-CN">复习重点 · 2 条</span><span lang="en">Study notes · 2 messages</span></summary><p lang="zh-CN">什么是时间片？</p><p lang="en">What is a time slice?</p><p lang="zh-CN">调度器一次分配给任务的 CPU 时间。</p><p lang="en">The CPU time a scheduler gives a task in one turn.</p></details>
+<div class="tree"><span lang="zh-CN">操作系统 · 期末复习</span><span lang="en">Operating systems · Exam review</span><div>╰─⑂　<span lang="zh-CN">追问时间片</span><span lang="en">More on time slices</span></div><b>⚑　<span lang="zh-CN">书签 · 调度算法</span><span lang="en">Bookmark · Scheduling</span></b></div></div>
+<h2><span lang="zh-CN">03　接入自己的界面</span><span lang="en">03　Use your own interface</span></h2>
+<p lang="zh-CN">仅引入 tokens.css，在宿主容器添加 fc-surface 类，深色时再加 dark。可覆盖任意变量，也可以完全沿用产品自己的样式。SDK 不依赖这套 CSS。</p>
+<p lang="en">Load tokens.css and add fc-surface to the host container. Add dark for dark mode. Override any variable or keep your own styles. The SDK has no CSS dependency.</p>
+<pre>.fc-surface .selected-row {
+  background: var(--fc-soft);
+  color: var(--fc-action);
+  border-radius: var(--fc-corner);
+}</pre>
+<a href="FoldChat.html" lang="zh-CN">打开 FoldChat →</a><a href="FoldChat-EN.html" lang="en">Open FoldChat →</a>
+<script>
+const root=document.documentElement,language=document.querySelector('#lang'),theme=document.querySelector('#theme')
+function paint(){
+ for(const code of document.querySelectorAll('.sample code')){
+ const rgb=getComputedStyle(code.parentElement).backgroundColor.match(/\d+/g)
+ code.textContent='#'+rgb.map(n=>Number(n).toString(16).padStart(2,'0')).join('').toUpperCase()
+ }
+ language.textContent=root.lang==='en'?'中文':'EN'
+}
+language.onclick=()=>{root.lang=root.lang==='en'?'zh-CN':'en';paint()}
+theme.onclick=()=>{theme.setAttribute('aria-pressed',String(document.body.classList.toggle('dark')));paint()}
+paint()
+</script></body></html>

@@ -1,0 +1,516 @@
+<!doctype html><html lang="zh-CN" data-edition="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>星野手记 · FoldChat 06</title><style>* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  --paper: #fbf9f4;
+  --ink: #252e44;
+  --accent: #a64928;
+  --dim: #6e6c6a;
+  --line: #ddd9d0;
+  --wash: #f2eee5;
+  color: var(--ink);
+  background: #eceae3;
+  font:
+    16px/1.7 system-ui,
+    "Microsoft YaHei",
+    sans-serif;
+}
+main {
+  position: relative;
+  max-width: 760px;
+  margin: auto;
+  background: var(--paper);
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  overflow: hidden;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+}
+button {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 42px;
+  min-height: 42px;
+  padding: 0 8px;
+  border-radius: 10px;
+  font-size: 14px;
+  vertical-align: middle;
+}
+button:hover {
+  background: #86868615;
+}
+svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.75;
+  flex: none;
+}
+header,
+footer,
+.row,
+nav {
+  display: flex;
+  align-items: center;
+}
+header {
+  padding: 6px 9px;
+  border-bottom: 1px solid var(--line);
+}
+header b {
+  letter-spacing: 0.08em;
+  font-family: serif;
+  font-size: 18px;
+}
+header span {
+  margin: 2px auto 0 10px;
+  font: 10px monospace;
+  letter-spacing: 0.12em;
+  color: var(--dim);
+}
+#scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  scrollbar-width: thin;
+}
+#paper {
+  padding: 14px 20px 50px;
+}
+.hero {
+  color: #fff5dd;
+  background: #202e4e;
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  padding: 21px 18px 16px;
+  min-height: 150px;
+  isolation: isolate;
+}
+.hero svg {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: auto;
+  height: 100%;
+  z-index: -1;
+}
+.hero small,
+.tag {
+  font: 11px/1.5 monospace;
+  letter-spacing: 0.1em;
+}
+.hero h1 {
+  font:
+    600 26px/1.4 Georgia,
+    serif;
+  margin: 12px 0 7px;
+  letter-spacing: 0.06em;
+  width: 70%;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 6px #202e4e;
+}
+.hero p {
+  margin: 0;
+  font-size: 12px;
+  color: #e2dac8;
+}
+nav {
+  padding: 6px 0;
+  gap: 4px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 14px;
+}
+nav button {
+  font-size: 13px;
+}
+nav svg {
+  width: 16px;
+}
+.pack {
+  background: var(--wash);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  margin: 12px 0;
+  display: flex;
+  align-items: center;
+  padding: 3px 4px;
+}
+.pack button:first-child {
+  flex: 1;
+  justify-content: flex-start;
+  min-width: 0;
+  text-align: left;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.pack small {
+  white-space: nowrap;
+  color: var(--dim);
+  font-size: 12px;
+}
+article {
+  position: relative;
+  padding: 0 0 14px 24px;
+  overflow-wrap: anywhere;
+}
+article:before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 20px;
+  bottom: -20px;
+  border-left: 1px solid var(--line);
+}
+article:after {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 1px;
+  width: 9px;
+  height: 9px;
+  background: var(--ink);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--paper);
+}
+article.user:after {
+  background: var(--accent);
+}
+article:last-child:before {
+  display: none;
+}
+.tag {
+  margin-right: auto;
+  letter-spacing: 0.07em;
+  color: var(--dim);
+}
+.user .tag,
+.marked {
+  color: var(--accent);
+}
+.marked svg {
+  fill: currentColor;
+}
+article .row button {
+  color: var(--dim);
+  min-width: 37px;
+}
+article .row svg {
+  width: 17px;
+}
+.text {
+  white-space: pre-wrap;
+  line-height: 1.85;
+  touch-action: pan-y pinch-zoom;
+}
+.user .text {
+  font:
+    600 19px/1.65 Georgia,
+    serif;
+}
+article.linked .text {
+  box-shadow: -3px 0 var(--accent);
+}
+article.highlight .text,
+article.checked {
+  background: #eeae5029;
+}
+article.checked {
+  border-radius: 9px;
+}
+footer {
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+  padding: 4px 14px 12px;
+  justify-content: space-between;
+}
+footer .small {
+  font-size: 12px;
+  color: var(--dim);
+  min-height: 34px;
+  padding: 0 5px;
+}
+.compose {
+  display: flex;
+  align-items: end;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: white;
+  padding: 5px;
+  width: 100%;
+}
+textarea {
+  flex: 1;
+  min-width: 0;
+  resize: none;
+  padding: 7px;
+  line-height: 26px;
+  max-height: 100px;
+  outline: none;
+}
+.compose:focus-within {
+  border-color: var(--accent);
+}
+button.solid {
+  background: var(--ink);
+  color: var(--paper);
+}
+button.solid:hover {
+  opacity: 0.9;
+}
+aside {
+  position: absolute;
+  right: 8px;
+  top: 47%;
+  transform: translateY(-50%);
+  background: var(--ink);
+  color: var(--paper);
+  padding: 4px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px #0002;
+  text-align: center;
+}
+aside button {
+  display: flex;
+}
+aside small {
+  font: 11px monospace;
+}
+dialog {
+  width: min(92%, 480px);
+  max-height: 83dvh;
+  border: none;
+  background: var(--paper);
+  color: inherit;
+  border-radius: 19px;
+  padding: 18px;
+  overflow: auto;
+}
+dialog::backdrop {
+  background: #111d354d;
+}
+dialog h2 {
+  font: 600 20px serif;
+  margin: 0 auto 0 4px;
+}
+dialog .row {
+  margin-bottom: 10px;
+}
+dialog input:not([type="checkbox"]) {
+  padding: 10px 12px;
+  width: 100%;
+  background: var(--wash);
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+.line {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 10px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+.line.active {
+  color: var(--accent);
+  font-weight: 600;
+}
+dialog small,
+.empty {
+  font-size: 13px;
+  color: var(--dim);
+}
+dialog p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+dialog details {
+  padding: 8px;
+  cursor: pointer;
+}
+label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+input[type="checkbox"] {
+  accent-color: var(--accent);
+  flex: none;
+  width: 17px;
+  height: 17px;
+}
+output {
+  position: absolute;
+  bottom: 110px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 12px;
+  padding: 10px 14px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 13px;
+  max-width: 90%;
+  width: max-content;
+  pointer-events: none;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 365px) {
+  #paper {
+    padding: 10px 13px 40px;
+  }
+  header span {
+    display: none;
+  }
+  header b {
+    margin-right: auto;
+  }
+  .hero h1 {
+    font-size: 21px;
+  }
+  nav button {
+    padding: 0 4px;
+  }
+}
+@media (max-height: 480px) {
+  aside button {
+    display: inline-flex;
+  }
+  .hero {
+    min-height: 120px;
+  }
+}
+#notebookNav {
+  display: none;
+}
+header [data-act="language"] {
+  font-weight: 600;
+  color: var(--accent);
+}
+@media (max-width: 440px) {
+  header span {
+    display: none;
+  }
+  header b {
+    margin-right: auto;
+  }
+}
+@media (min-width: 960px) {
+  body {
+    display: grid;
+    grid-template-columns: 246px minmax(0, 760px);
+    justify-content: center;
+  }
+  main {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+  }
+  #notebookNav {
+    grid-column: 1;
+    grid-row: 1;
+    display: block;
+    align-self: start;
+    overflow: auto;
+    height: 100dvh;
+    padding: 20px 14px;
+    margin: 0;
+    border: 0;
+  }
+  #notebookNav h3 {
+    color: var(--dim);
+    font-size: 13px;
+    padding-left: 10px;
+    margin: 24px 0 8px;
+  }
+  #notebookNav .line.active {
+    background: var(--paper);
+    border-radius: 10px;
+  }
+  #paper {
+    padding: 20px 40px 50px;
+  }
+  footer {
+    padding: 8px 40px 20px;
+  }
+}
+html[lang="en"] .hero h1 {
+  font-size: 23px;
+}
+html[lang="en"] .tag {
+  font-size: 10px;
+}
+html[lang="en"] .small {
+  font-size: 11px;
+}
+</style><body>
+<main>
+<header><button data-act="tree" aria-label="会话分支">@Menu</button><b>星野手记</b><span>FIELD NOTES</span><button data-act="find" aria-label="检索">@Search</button><button data-act="marks" aria-label="书签">@Bookmark</button></header>
+<section id="scroll" tabindex="0"><div id="paper"></div></section>
+<footer></footer>
+<aside hidden></aside>
+<output role=status hidden></output>
+</main>
+<dialog></dialog><script>(()=>{var Le={"\u4FDD\u5B58\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u6D4F\u89C8\u5668\u7A7A\u95F4":"Save failed, Check browser storage","\u4EC5\u672C\u6B21\u6709\u6548 \xB7 FoldChat":"Session only \xB7 FoldChat",\u64A4\u9500:"Undo","\u672A\u4FDD\u5B58\uFF0C\u5DF2\u6062\u590D\u539F\u72B6\u6001":"Not saved, Previous state restored","\u4FDD\u5B58\u5931\u8D25\uFF0C\u8BF7\u91CD\u8BD5\u3002":"Save failed, Try again. ",\u590D\u5236:"Copy",\u8E29:"Dislike",\u8D5E:"Like",\u79FB\u9664\u4E66\u7B7E:"Remove bookmark",\u66F4\u591A\u64CD\u4F5C:"More actions",\u6ED1\u52A8\u591A\u9009:"Drag to select",\u63D0\u95EE\u64CD\u4F5C:"Question actions","<small>\u5DF2\u505C\u6B62</small>":"<small>Stopped</small>",\u5173\u95ED\u63D0\u793A:"Dismiss tip","\u5728\u6B63\u6587\u5411\u5DE6\u6ED1\uFF0C\u968F\u65F6\u64CD\u4F5C\u8FD9\u6761\u56DE\u7B54  \xD7":"Swipe left on a reply to open its tools  \xD7",\u9000\u51FA\u9605\u8BFB:"Exit reading"," \u6761</small>":" messages</small>",\u5305\u5185\u76EE\u5F55:"Pack contents",\u53D6\u6D88:"Cancel","<strong class=grow>\u5DF2\u9009 ":"<strong class=grow>Selected "," \u6761</strong>":" messages</strong>",\u6E05\u7A7A\u9009\u62E9:"Clear selection",\u6E05\u7A7A:"Clear",\u5168\u9009\u53EF\u89C1:"Select all visible",\u5168\u9009:"All",\u804A\u5929\u5386\u53F2:"Chat history",\u6A21\u62DF\u6A21\u5F0F:"Demo mode",\u65B0\u804A\u5929:"New chat",\u804A\u5929\u83DC\u5355:"Chat menu",\u6574\u8F6E:"Full turn",\u9009\u5230\u8FD9\u91CC:"Range",\u70B9\u7EC8\u70B9:"Pick end",\u7528\u4F5C\u4E0A\u4E0B\u6587:"Use as context",\u4E0A\u4E0B\u6587:"Context",\u6253\u5305:"Group",\u9000\u51FA\u539F\u59CB\u65F6\u95F4\u7EBF:"Leave timeline","\u539F\u59CB\u65F6\u95F4\u7EBF \xB7 \u9000\u51FA":"Exit timeline",\u8FD4\u56DE\u641C\u7D22:"Back to results",\u8FD4\u56DE\u539F\u5904:"Go back",'<button hidden class=down data-a="bottom" aria-label="\u56DE\u5230\u5E95\u90E8">':'<button hidden class=down data-a="bottom" aria-label="Jump to latest">',\u6DFB\u52A0:"Add",'<textarea rows=1 placeholder="\u8BE2\u95EE FoldChat" aria-label="\u6D88\u606F">':'<textarea rows=1 placeholder="Ask FoldChat" aria-label="Message">',\u53D1\u9001\u5230\u8FFD\u95EE\u5206\u652F:"Send to follow-up branch",\u505C\u6B62:"Stop",\u53D1\u9001:"Send",\u8BED\u97F3\u6F14\u793A:"Voice demo",\u63D0\u95EE:"Question",\u56DE\u7B54:"Answer"," \xB7 \u7B2C ":" \xB7 Turn "," \u8F6E</div>":"</div>",\u5C55\u5F00:"Expand ",\u6536\u8D77:"Collapse ","\u5168\u90E8 ":"All "," \u6BB5":" segments"," \u6BB5 \xB7 ":" segments \xB7 "," \u6761":" messages"," \xB7 \u4E34\u65F6\u5C55\u5F00":" \xB7 Temporary","<div class=empty><h2>\u6709\u4EC0\u4E48\u53EF\u4EE5\u5E2E\u5FD9\u7684\uFF1F</h2><small>\u672C\u5730\u6A21\u62DF\u5BF9\u8BDD</small></div>":"<div class=empty><h2>How can I help?</h2><small>Local conversation demo</small></div>",\u8FD4\u56DE:"Back",\u5173\u95ED:"Close",'<form><input required maxlength=40 aria-label="\u540D\u79F0"><button class="primary item">\u4FDD\u5B58</button></form>':'<form><input required maxlength=40 aria-label="Name"><button class="primary item">Save</button></form>','<input placeholder="\u641C\u7D22" aria-label="\u641C\u7D22"><div id=results>':'<input placeholder="Search" aria-label="Search"><div id=results>',"</div><small id=none>\u6682\u65E0\u5185\u5BB9</small>":"</div><small id=none>Nothing here yet</small>","\u6CA1\u6709\u5339\u914D\u9879\uFF0C\u8BF7\u6E05\u7A7A\u641C\u7D22":"No matches, clear your search",\u6682\u65E0\u5185\u5BB9:"Nothing here yet",\u65B0\u5F00\u5206\u652F:"New branch",\u5168\u6587\u641C\u7D22:"Full-text search",\u5168\u90E8\u4E66\u7B7E:"All bookmarks",\u5BFC\u5165\u4E0E\u5BFC\u51FA:"Import and export","\u5916\u89C2 \xB7 ":"Appearance \xB7 ",\u8DDF\u968F\u7CFB\u7EDF:"System",\u6DF1\u8272:"Dark",\u6D45\u8272:"Light",'</div><input id="treeQ" placeholder="\u641C\u7D22\u804A\u5929\u548C\u9879\u76EE" aria-label="\u641C\u7D22\u804A\u5929\u548C\u9879\u76EE"><div id="tree"></div>':'</div><input id="treeQ" placeholder="Search chats and projects" aria-label="Search chats and projects"><div id="tree"></div>',\u5C55\u5F00\u804A\u5929\u5206\u652F:"Expand branches",\u6536\u8D77\u804A\u5929\u5206\u652F:"Collapse branches",\u804A\u5929\u64CD\u4F5C:"Chat actions",\u5C55\u5F00\u6216\u6536\u8D77\u9879\u76EE:"Toggle project",\u5728\u9879\u76EE\u4E2D\u65B0\u5EFA\u804A\u5929:"New chat in project","<small>\u9879\u76EE</small>":"<small>Projects</small>","<small>\u804A\u5929</small>":"<small>Chats</small>","<small>\u6CA1\u6709\u5339\u914D\u7684\u804A\u5929</small>":"<small>No matching chats</small>",\u91CD\u547D\u540D:"Rename",\u56DE\u5230\u4E0A\u7EA7\u804A\u5929:"Return to parent chat",\u8BBE\u7F6E\u9879\u76EE\u540D\u79F0:"Set project name",\u79FB\u51FA\u9879\u76EE:"Remove from project",\u6253\u5F00\u804A\u5929:"Open chat",\u95EE\u9898\u5305:"Packs",\u4E66\u7B7E:"Bookmarks",\u7BA1\u7406:"Manage",\u804A\u5929\u76EE\u5F55:"Chat outline",\u641C\u7D22\u672C\u804A\u5929:"Search this chat",\u672C\u804A\u5929\u4E66\u7B7E:"Chat bookmarks",\u9009\u62E9\u6D88\u606F:"Select messages",\u6062\u590D\u5206\u7EC4:"Restore groups",\u539F\u59CB\u65F6\u95F4\u7EBF:"Timeline",\u91CD\u547D\u540D\u804A\u5929:"Rename chat",\u64A4\u9500\u4E0A\u6B21\u6574\u7406:"Undo last change","\u6EDA\u52A8\u65F6\u6536\u8D77\u64CD\u4F5C\u680F \xB7 ":"Minimize on scroll \xB7 ",\u5F00:"On",\u5173:"Off","\u4F53\u9A8C\u957F\u56DE\u7B54 \xB7 \u7B2C 45 \u8F6E":"Explore a long answer \xB7 Turn 45",\u8BF7\u7B49\u5F85\u751F\u6210\u7ED3\u675F:"Wait for the reply to finish",\u67E5\u770B\u672C\u6B21\u4E0A\u4E0B\u6587:"View context used",\u6253\u5F00\u64CD\u4F5C\u680F:"Open action rail",\u590D\u5236\u5168\u6587:"Copy full text",\u6DFB\u52A0\u4E66\u7B7E:"Add bookmark",\u6536\u85CF\u6574\u8F6E:"Bookmark turn",\u79FB\u52A8\u5230\u95EE\u9898\u5305:"Move to pack",\u52A0\u5165\u95EE\u9898\u5305:"Add to pack",\u7BA1\u7406\u6240\u5C5E\u5305:"Manage pack",\u6A21\u62DF\u91CD\u65B0\u751F\u6210:"Regenerate demo answer",\u5168\u90E8\u5DF2\u6298\u53E0:"All collapsed",\u5168\u90E8\u5DF2\u5C55\u5F00:"All expanded",\u5168\u90E8\u6298\u53E0:"Collapse all",\u5168\u90E8\u5C55\u5F00:"Expand all",\u96C6\u4E2D\u9605\u8BFB:"Focus view","\u8FFD\u95EE\u5206\u652F \xB7 ":"Branches \xB7 ",\u7EE7\u7EED\u6DFB\u52A0:"Add more","\u89E3\u9664\u6253\u5305\uFF0C\u4FDD\u7559\u539F\u6587":"Ungroup, keep messages",\u79FB\u51FA:"Remove",\u8BF7\u5148\u9009\u62E9\u6D88\u606F:"Select messages first","\u6574\u7406 ":"Organize "," \u6761\u6D88\u606F":" messages",\u65B0\u5EFA\u95EE\u9898\u5305:"New pack",\u5DF2\u5BFC\u5165:"Imported",\u786E\u8BA4:"Confirm",'<label><input style="width:auto" type=checkbox>\u79FB\u52A8 ':'<label><input style="width:auto" type=checkbox>Move '," \u6761\uFF08\u6765\u81EA ":" messages (from ","\uFF0C\u7A7A\u5305\u89E3\u6563\uFF09</label>":", empty packs will dissolve)</label>","<p>\u4FDD\u5B58\u540E\u5C06\u6536\u8D77</p>":"<p>Collapses after saving</p>",\u5DF2\u52A0\u5165\u95EE\u9898\u5305:"Added to pack","\u5171 ":"Total "," \u6761 \xB7 ":" messages \xB7 "," \u6BB5 \xB7 \u65B0\u589E ":" segments \xB7 Added ",\u751F\u6210\u4E2D:"Generating","\u8DF3\u8FC7 ":"Skipped ",\u663E\u793A\u5168\u90E8:"Show all",\u53EA\u770B\u672C\u804A\u5929:"This chat only",\u76EE\u6807\u5DF2\u5931\u6548:"Target unavailable",\u7BA1\u7406\u4E66\u7B7E:"Manage bookmark",\u5DF2\u79FB\u9664:"Removed",\u5DF2\u52A0\u4E66\u7B7E:"Bookmarked",\u547D\u540D:"Name","\u6B64\u5206\u652F\u6B63\u5728\u56DE\u7B54\uFF0C\u8BF7\u7A0D\u540E\u518D\u8BD5":"This branch is busy, try again shortly","\u91CD\u65B0\u751F\u6210 \xB7 ":"Regenerate \xB7 ","\u672C\u5730\u6A21\u62DF\u56DE\u7B54 \xB7 \u5F15\u7528 ":"Demo reply \xB7 Using "," \u6761\u5386\u53F2":" prior messages",\u672C\u5730\u6A21\u62DF\u56DE\u7B54:"Demo reply","\n\n\u5173\u4E8E\u300C":`
+
+About \u201C`,"\uFF1A":": ","\u53EF\u4EE5\u5148\u5217\u51FA\u5173\u952E\u6982\u5FF5\uFF0C\u518D\u7528\u4E00\u4E2A\u4F8B\u5B50\u68C0\u9A8C\u7406\u89E3\u3002\u4F60\u53EF\u4EE5\u8BD5\u7740\u5DE6\u6ED1\u8FD9\u6761\u6D88\u606F\uFF0C\u6DFB\u52A0\u4E66\u7B7E\u6216\u52A0\u5165\u95EE\u9898\u5305\u3002":"start by listing the key ideas, then test them with an example. Swipe left on this reply to bookmark it or add it to a pack. ","\u5C55\u5F00\u64CD\u4F5C\u680F ":"Expand actions ",\u95EE:"Q",\u7B54:"A",\u5C55\u5F00\u64CD\u4F5C\u680F:"Expand actions",\u5173\u95ED\u5DE5\u5177\u680F:"Close rail",\u67E5\u770B\u76EE\u6807:"Show target","\u653E\u5F03\u672A\u4FDD\u5B58\u7684\u540D\u79F0\uFF1F":"Discard the unsaved name?",\u8BF7\u56DE\u5230\u539F\u804A\u5929\u8FDB\u884C\u6574\u7406:"Return to the chat to organize messages",\u8BF7\u5148\u9009\u4E2D\u5DF2\u5B8C\u6210\u7684\u6D88\u606F:"Select completed messages first","\u7B2C ":"Turn "," \u8F6E \xB7 ":" \xB7 ","\u653E\u5F03\u7F16\u8F91\uFF1F":"Discard changes?","\u9879\u76EE\u540D\u79F0 \xB7 \u540C\u540D\u81EA\u52A8\u5F52\u7EC4":"Project name \xB7 Same names share a project",\u8FD4\u56DE\u4E0A\u7EA7\u804A\u5929:"Back to parent","\u67E5\u770B\u6765\u6E90\u5305 \xB7 ":"Source pack \xB7 ","<small>\u6765\u6E90\u95EE\u9898\u5305\u5DF2\u89E3\u9664\uFF0C\u5206\u652F\u72EC\u7ACB\u4FDD\u7559\u3002</small>":"<small>Source pack removed, this branch is still available. </small>",\u91CD\u547D\u540D\u5206\u652F:"Rename branch",\u5BF9\u8BDD\u6A21\u5F0F:"Chat mode","\u672C\u5730\u6A21\u62DF \xB7 \u65E0\u9700\u8054\u7F51":"Local demo \xB7 Offline",\u804A\u5929\u540D\u79F0:"Chat name",\u8BF7\u6253\u5F00\u64CD\u4F5C\u7CFB\u7EDF\u590D\u4E60\u804A\u5929:"Open the operating systems chat first",\u672C\u5730\u6F14\u793A:"Local demo",\u63D2\u5165\u793A\u4F8B\u9644\u4EF6:"Insert sample attachment",\u6A21\u62DF\u8BED\u97F3\u8F6C\u6587\u5B57:"Simulate dictation","[\u793A\u4F8B\u9644\u4EF6\uFF1A\u590D\u4E60\u7B14\u8BB0.txt]":"[Sample attachment: Study notes.txt]","\u8BF7\u5E2E\u6211\u590D\u4E60\u865A\u62DF\u5185\u5B58\u3002":"Help me review virtual memory. ",\u56DE\u5230\u6D88\u606F\u5F00\u5934:"Jump to start",\u5DF2\u590D\u5236:"Copied "," \u5168\u6587":" in full",\u8BF7\u624B\u52A8\u590D\u5236:"Select and copy",\u4E66\u7B7E\u540D\u79F0:"Bookmark name",\u5DF2\u547D\u540D:"Saved",\u8BF7\u5148\u70B9\u9009\u4E00\u6761:"Pick a message first",\u8BF7\u5148\u9009\u62E9\u8D77\u70B9:"Choose a starting point",\u5DF2\u91CD\u547D\u540D:"Renamed",\u5DF2\u5207\u6362\u5168\u90E8\u6BB5:"All segments updated","\u6700\u540E\u4E00\u6761\u79FB\u51FA\u540E\u5C06\u89E3\u6563\u95EE\u9898\u5305\uFF0C\u7EE7\u7EED\uFF1F":"Remove the last message and dissolve this pack?",\u5DF2\u79FB\u51FA:"Removed from pack",\u5DF2\u89E3\u9664\u6253\u5305:"Ungrouped",\u5DF2\u64A4\u9500:"Undone","\u5B58\u50A8\u4E0D\u53EF\u7528\uFF0C\u4EC5\u672C\u6B21\u6709\u6548":"Storage unavailable, Session only",\u804A\u5929\u6570\u636E:"Chat data",'<p class="muted">JSON \u6587\u4EF6\u542B\u6D88\u606F\u3001\u8349\u7A3F\u3001\u95EE\u9898\u5305\u3001\u4E66\u7B7E\u548C\u8BC4\u4EF7\u3002\u6587\u4EF6\u672A\u52A0\u5BC6\uFF0C\u8BF7\u59A5\u5584\u4FDD\u7BA1\u3002</p>':'<p class="muted">JSON files include messages, drafts, packs, bookmarks and ratings. Keep the unencrypted file safe.</p>',\u5BFC\u51FA\u5F53\u524D\u804A\u5929:"Export this chat",\u5BFC\u51FA\u5168\u90E8\u804A\u5929:"Export all chats",\u5BFC\u5165\u4E3A\u65B0\u526F\u672C:"Import as copies","\u6587\u4EF6\u8D85\u8FC7 16 MB":"File exceeds 16 MB",\u786E\u8BA4\u5BFC\u5165:"Confirm import"," \u4E2A\u804A\u5929 \xB7 ":" chats \xB7 "," \u4E2A\u95EE\u9898\u5305 \xB7 ":" packs \xB7 "," \u4E2A\u4E66\u7B7E</p><p class=muted>\u5C06\u8FFD\u52A0\u72EC\u7ACB\u526F\u672C\uFF0C\u4FDD\u7559\u539F\u6709\u6570\u636E\u3002\u91CD\u590D\u5BFC\u5165\u4E5F\u4F1A\u4EA7\u751F\u65B0\u526F\u672C\u3002</p><p>":" bookmarks</p><p class=muted>New copies will be added, existing data will be kept. Importing twice creates duplicates. </p><p>","\u8BF7\u5148\u505C\u6B62\u751F\u6210\uFF0C\u518D\u5BFC\u5165\u3002":"Stop generation, before importing. ","\u672C\u5730\u5B58\u50A8\u4E0D\u53EF\u7528\u3002":"Local storage unavailable. ","\u5DF2\u5BFC\u5165 ":"Imported "," \u4E2A\u804A\u5929":" chats","\u5BFC\u5165\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u5B58\u50A8\u7A7A\u95F4\u3002":"Import failed, check storage space. ","\u65E0\u6CD5\u5BFC\u5165\uFF0C\u8BF7\u9009\u62E9 16 MB \u5185\u7684\u6709\u6548 FoldChat \u5907\u4EFD\u3002\u539F\u6570\u636E\u672A\u6539\u53D8\u3002":"Choose a valid FoldChat backup up to 16 MB. Your data is unchanged.","\u5DF2\u8BF7\u6C42\u4E0B\u8F7D\uFF0C\u8BF7\u68C0\u67E5\u6D4F\u89C8\u5668\u4E0B\u8F7D\u5217\u8868\u3002":"Download requested, check your downloads. ",'<input id=query type=search placeholder="\u641C\u7D22\u63D0\u95EE\u548C\u56DE\u7B54" aria-label="\u641C\u7D22\u63D0\u95EE\u548C\u56DE\u7B54"><div class="tabs">':'<input id=query type=search placeholder="Search questions and answers" aria-label="Search questions and answers"><div class="tabs">',\u6240\u6709\u804A\u5929:"All chats",\u5F53\u524D\u804A\u5929:"This chat",\u5168\u90E8:"All"," \xB7 \u5DF2\u6298\u53E0":" \xB7 Collapsed"," \u4E2A\u5339\u914D\u6BB5\u843D":" matching passages","\u6CA1\u6709\u5339\u914D\u5185\u5BB9\uFF0C\u8BD5\u8BD5\u5176\u4ED6\u5173\u952E\u8BCD":"No matches, try another keyword","\u8F93\u5165\u5173\u952E\u8BCD\uFF0C\u641C\u7D22\u5DF2\u4FDD\u5B58\u7684\u6D88\u606F\u3002":"Enter a keyword to search saved messages. ",\u8FD4\u56DE\u804A\u5929:"Back",\u67E5\u770B\u539F\u6587:"Source",\u8FFD\u95EE\u5206\u652F:"Branches","\u5206\u652F ":"Branch ",'<div class=composer><textarea rows=1 aria-label="\u5305\u5185\u8FFD\u95EE" placeholder="':'<div class=composer><textarea rows=1 aria-label="Ask in pack" placeholder="',"\u7EE7\u7EED\u6700\u8FD1\u5206\u652F \xB7 ":"Continue \xB7 ",\u53D1\u9001\u540E\u65B0\u5F00\u8FFD\u95EE\u5206\u652F:"Send to start a branch",\u62D6\u52A8\u5B9A\u4F4D\u63D0\u95EE:"Drag to jump to a turn","<small>\u7B2C ":"<small>Turn "," \u8F6E</small><br>":"</small><br>",\u4EC5\u5F53\u524D\u5206\u652F:"Branch only","\u6765\u6E90\u5305 + \u5206\u652F":"Source pack + Branch","\u4E0A\u7EA7\u804A\u5929 + \u5206\u652F":"Parent chat + Branch",\u81EA\u9009\u6D88\u606F:"Custom",\u4E0D\u5E26\u5386\u53F2:"No history",\u8BBE\u7F6E\u4E0A\u4E0B\u6587:"Set context","\u4E0A\u4E0B\u6587 \xB7 ":"Context \xB7 ",\u9884\u89C8\u4E0A\u4E0B\u6587:"Preview context",\u9884\u89C8:"Preview",\u53EA\u4F7F\u7528\u8FD9\u6761\u5206\u652F\u7684\u5386\u53F2:"Use only this branch\u2019s history","\u4F7F\u7528\u672C\u804A\u5929\u7684\u5386\u53F2\uFF0C\u4E0D\u542B\u5B50\u5206\u652F":"Use this chat\u2019s history, excluding branches","\u5F15\u7528\u300C":"Use messages in \u201C","\u300D\u7684\u73B0\u6709\u6210\u5458\u548C\u672C\u5206\u652F":"\u201D and this branch","\u5305\u542B\u4E0A\u7EA7\u804A\u5929\u7684\u5176\u4ED6\u8BDD\u9898\uFF0C\u4E0D\u542B\u540C\u7EA7\u5206\u652F":"Includes other topics in the parent chat, excludes sibling branches","\u56FA\u5B9A\u9009\u62E9\u7684\u6D88\u606F\uFF0C\u540E\u7EED\u65B0\u6D88\u606F\u9700\u624B\u52A8\u52A0\u5165":"Use a fixed selection, add new messages manually",\u53EA\u4F7F\u7528\u8F93\u5165\u6846\u4E2D\u7684\u65B0\u95EE\u9898:"Only the new question",\u4E0A\u4E0B\u6587\u8303\u56F4:"Context scope",\u5373\u5C06\u65B0\u5EFA\u7684\u8FFD\u95EE\u5206\u652F:"New follow-up branch"," \xB7 \u672C\u5730\u6A21\u62DF</div>":" \xB7 Local demo</div>","\u9884\u89C8 ":"Preview ",\u5E94\u7528\u8303\u56F4:"Apply scope","\u90E8\u5206\u81EA\u9009\u6D88\u606F\u5DF2\u4E0D\u53EF\u7528\uFF0C\u5DF2\u8DF3\u8FC7\u3002":"Some selections are unavailable, skipped. ","\u6765\u6E90\u5DF2\u4E0D\u53EF\u7528\uFF0C\u4EC5\u4FDD\u7559\u5F53\u524D\u804A\u5929\u3002":"Source unavailable, using only this chat. ",\u4E0A\u7EA7\u804A\u5929:"Parent chat",\u5F53\u524D\u5206\u652F:"Current branch",'<input id="ctxQuery" placeholder="\u641C\u7D22\u5B8C\u6574\u6D88\u606F" aria-label="\u641C\u7D22\u5B8C\u6574\u6D88\u606F"><div class="ctxTools">':'<input id="ctxQuery" placeholder="Search entire messages" aria-label="Search entire messages"><div class="ctxTools">',\u9009\u62E9\u5339\u914D\u9879:"Select matches",'</div><small id="ctxEmpty">\u6CA1\u6709\u5339\u914D\u7684\u5B8C\u6574\u6D88\u606F</small><div class="ctxActions"><small id="ctxCount"></small>':'</div><small id="ctxEmpty">No matching completed messages</small><div class="ctxActions"><small id="ctxCount"></small>',\u5B8C\u6210\u9009\u62E9:"Done","\u5DF2\u9009 ":"Selected: ",\u672C\u6B21\u63D0\u95EE:"Your question","\u672C\u6B21\u63D0\u95EE \xB7 \u8349\u7A3F":"Your question \xB7 drafts",\u672C\u6B21\u6A21\u62DF\u8F93\u5165:"Simulated input",\u4E0A\u4E0B\u6587\u9884\u89C8:"Context preview"," + \u672C\u6B21\u63D0\u95EE":" + Your question"," + \u8349\u7A3F":" + drafts"," \u5B57\u7B26</div>":" characters</div>","<p>\u6682\u65E0\u5185\u5BB9\u3002\u53EF\u5148\u8F93\u5165\u95EE\u9898\uFF0C\u518D\u6765\u9884\u89C8\u3002</p>":"<p>Nothing here yet. Enter a question to preview it. </p>",'</div><small id="ctxInfo">\u6309\u5217\u8868\u987A\u5E8F\u7EC4\u88C5\uFF0C\u4EC5\u5728\u672C\u5730\u5904\u7406\u3002\u5BFC\u51FA\u5305\u542B\u5B8C\u6574\u6B63\u6587\u3002</small><div class=ctxActions>':'</div><small id="ctxInfo">Local preview in send order. Export includes the full text.</small><div class=ctxActions>',"\u590D\u5236 JSON":"Copy JSON","\u5BFC\u51FA JSON":"Export JSON","\u5DF2\u590D\u5236 JSON":"Copied  JSON","\u590D\u5236\u4E0D\u53EF\u7528\uFF0C\u8BF7\u4F7F\u7528\u5BFC\u51FA JSON":"Copy unavailable, use Export JSON","\u8BF7\u7B49\u5F85\u56DE\u7B54\u5B8C\u6210\uFF0C\u6216\u5148\u505C\u6B62\u751F\u6210":"Wait for the reply, or stop it first","\u6587\u4EF6\u8D85\u8FC7 16 MB\uFF0C\u8BF7\u6309\u804A\u5929\u5BFC\u51FA":"File exceeds 16 MB, export one chat at a time",\u6587\u4EF6\u683C\u5F0F\u6216\u5F15\u7528\u5173\u7CFB\u65E0\u6548:"Invalid file or references"," \xB7 \u5BFC\u5165":" \xB7 Imported",\u65F6\u95F4\u7247\u8F6E\u8F6C:"round-robin scheduling","\u6BCF\u4E2A\u5C31\u7EEA\u8FDB\u7A0B\u4F9D\u6B21\u83B7\u5F97\u4E00\u6BB5 CPU \u65F6\u95F4\u3002\u7528\u5B8C\u65F6\u95F4\u7247\u8FD8\u6CA1\u7ED3\u675F\uFF0C\u5C31\u56DE\u5230\u961F\u5C3E\u3002":"Each ready process gets a slice of CPU time. An unfinished process, returns to the queue. ","A\u3001B \u540C\u65F6\u5230\u8FBE\uFF0C\u5206\u522B\u9700\u8981 5ms \u548C 3ms\u3002\u65F6\u95F4\u7247\u4E3A 2ms\uFF0C\u6267\u884C\u987A\u5E8F\u662F A\u3001B\u3001A\u3001B\u3001A\u3002":"A and B arrive together and need 5 ms and 3 ms. With a 2 ms slice, the order is A, B, A, B, A.","\u65F6\u95F4\u7247\u592A\u77ED\u4F1A\u589E\u52A0\u4E0A\u4E0B\u6587\u5207\u6362\u5F00\u9500\uFF0C\u592A\u957F\u5219\u63A5\u8FD1\u5148\u6765\u5148\u670D\u52A1\u3002":"Short slices increase context switching costs, long ones approach first come, first served. ",\u865A\u62DF\u5185\u5B58:"Virtual memory","\u8FDB\u7A0B\u770B\u5230\u7684\u662F\u81EA\u5DF1\u7684\u5730\u5740\u7A7A\u95F4\u3002\u9875\u8868\u628A\u865A\u62DF\u9875\u53F7\u6620\u5C04\u5230\u7269\u7406\u9875\u6846\uFF0C\u9875\u5185\u504F\u79FB\u4FDD\u6301\u4E0D\u53D8\u3002":"Each process sees its own address space. The page table maps virtual pages to physical frames. The offset stays the same. ","\u9875\u5927\u5C0F\u4E3A 4KB \u65F6\uFF0C\u5730\u5740 0x3120 \u843D\u5728\u7B2C 3 \u9875\uFF0C\u504F\u79FB\u4E3A 0x120\u3002":"With 4 KB pages, address 0x3120 maps to page 3 at offset 0x120.","TLB \u672A\u547D\u4E2D\u53EA\u8BF4\u660E\u9700\u8981\u67E5\u9875\u8868\uFF0C\u5E76\u4E0D\u610F\u5473\u7740\u5FC5\u987B\u4ECE\u78C1\u76D8\u8BFB\u6570\u636E\u3002":"A TLB miss requires a page table lookup. It may not require a disk read.",\u6587\u4EF6\u7CFB\u7EDF:"File systems","\u76EE\u5F55\u8BB0\u5F55\u6587\u4EF6\u540D\u4E0E\u7D22\u5F15\u8282\u70B9\u7684\u5BF9\u5E94\u5173\u7CFB\uFF0C\u7D22\u5F15\u8282\u70B9\u518D\u6307\u5411\u6570\u636E\u5757\u3002":"Directories map names to inodes, inodes point to data blocks. ","\u4E24\u4E2A\u786C\u94FE\u63A5\u5171\u4EAB\u540C\u4E00\u4EFD\u5185\u5BB9\u3002\u5220\u9664\u5176\u4E2D\u4E00\u4E2A\u540D\u5B57\u540E\uFF0C\u53E6\u4E00\u4E2A\u4F9D\u7136\u53EF\u4EE5\u8BFB\u53D6\u3002":"Two hard links share content. After deleting one name, the other still works. ","\u6587\u4EF6\u540D\u6D88\u5931\u65F6\uFF0C\u5DF2\u7ECF\u6253\u5F00\u7684\u6587\u4EF6\u63CF\u8FF0\u7B26\u53EF\u80FD\u4ECD\u7136\u6709\u6548\u3002":"After a filename disappears, open file descriptors can remain valid. ",\u4F18\u5148\u7EA7\u8C03\u5EA6:"Priority scheduling","\u6BCF\u6B21\u9009\u62E9\u4F18\u5148\u7EA7\u6700\u9AD8\u7684\u5C31\u7EEA\u4EFB\u52A1\u3002\u62A2\u5360\u5F0F\u8C03\u5EA6\u5141\u8BB8\u65B0\u5230\u7684\u9AD8\u4F18\u5148\u7EA7\u4EFB\u52A1\u63D0\u524D\u8FD0\u884C\u3002":"Run the highest-priority ready task first. Preemption lets a newly arrived higher-priority task run immediately. ","\u4F4E\u4F18\u5148\u7EA7\u4EFB\u52A1\u6301\u6709\u9501\u65F6\uFF0C\u9AD8\u4F18\u5148\u7EA7\u4EFB\u52A1\u4E5F\u53EF\u80FD\u88AB\u8FEB\u7B49\u5F85\u3002":"When a low-priority task holds a lock, a higher-priority task may have to wait. ","\u957F\u671F\u7B49\u5F85\u53EF\u4EE5\u901A\u8FC7\u8001\u5316\u7F13\u89E3\uFF0C\u4F18\u5148\u7EA7\u53CD\u8F6C\u5219\u53EF\u8003\u8651\u4F18\u5148\u7EA7\u7EE7\u627F\u3002":"Aging can reduce starvation. Priority inheritance can mitigate priority inversion. ",\u7F3A\u9875\u5904\u7406:"Page faults","\u8BBF\u95EE\u5408\u6CD5\u4F46\u5C1A\u672A\u9A7B\u7559\u7684\u9875\u65F6\uFF0C\u5904\u7406\u5668\u89E6\u53D1\u5F02\u5E38\uFF0C\u5185\u6838\u68C0\u67E5\u6620\u5C04\u5E76\u51C6\u5907\u9875\u6846\u3002":"Accessing a valid nonresident page triggers an exception. The kernel checks mappings and prepares a frame. ","\u9996\u6B21\u8BBF\u95EE\u533F\u540D\u5185\u5B58\u53EF\u4EE5\u6309\u9700\u5206\u914D\u96F6\u9875\uFF0C\u8BFB\u53D6\u6587\u4EF6\u6620\u5C04\u5219\u53EF\u80FD\u9700\u8981\u7B49\u5F85 I/O\u3002":"Anonymous memory can be zero-filled on demand. File-backed mappings may wait for I/O. ","\u7F3A\u9875\u4E0D\u4E00\u5B9A\u6D89\u53CA\u78C1\u76D8\uFF0C\u4E5F\u4E0D\u80FD\u628A\u975E\u6CD5\u8BBF\u95EE\u5F53\u4F5C\u6B63\u5E38\u8C03\u9875\u3002":"Some faults require no disk access. Invalid access is a different case. ",\u5199\u5165\u4E0E\u6301\u4E45\u5316:"Writes and durability","\u5199\u5165\u53EF\u80FD\u5148\u5230\u9875\u7F13\u5B58\uFF0C\u7A0D\u540E\u624D\u7531\u5185\u6838\u63D0\u4EA4\u5230\u5B58\u50A8\u8BBE\u5907\u3002":"Writes may reach the page cache first. The kernel later flushes them to storage. ","\u7F16\u8F91\u5668\u53EF\u4EE5\u5199\u4E34\u65F6\u6587\u4EF6\uFF0C\u5237\u76D8\u540E\u7528\u91CD\u547D\u540D\u66FF\u6362\u65E7\u6587\u4EF6\uFF0C\u518D\u540C\u6B65\u76EE\u5F55\u3002":"An editor can write a temporary file, sync it and rename it over the original, then sync the directory. ","\u8981\u533A\u5206\u5199\u5165\u8C03\u7528\u8FD4\u56DE\u3001\u5176\u4ED6\u8FDB\u7A0B\u53EF\u89C1\u548C\u65AD\u7535\u540E\u53EF\u6062\u590D\u3002":"Distinguish a successful write, visibility to others and durability after power loss. ","\u64CD\u4F5C\u7CFB\u7EDF \xB7 \u671F\u672B\u590D\u4E60":"Operating systems \xB7 Exam review",\u5468\u672B\u7684\u57CE\u5E02\u6563\u6B65:"A weekend walk",\u6838\u5FC3\u539F\u7406:"Key idea",\u5B9E\u4F8B\u63A8\u6F14:"Worked example",\u5E38\u89C1\u8BEF\u533A:"Pitfalls",\u6982\u5FF5:"Concept",\u4F8B\u5B50:"Example",\u6613\u9519\u70B9:"Pitfall",\u81EA\u6D4B:"Quiz",\u5BF9\u6BD4:"Compare",\u56DE\u987E:"Review","\u8BD5\u7740\u753B\u51FA\u72B6\u6001\u53D8\u5316\u56FE\u3002":"Sketch the state transitions. ","\u5982\u679C\u540C\u65F6\u6709\u4E24\u4E2A\u8FDB\u7A0B\uFF0C\u54EA\u4E9B\u8D44\u6E90\u53EF\u4EE5\u5171\u4EAB\uFF1F":"Which resources can two running processes share?","\u60F3\u4E00\u60F3\u8FD9\u4E2A\u7ED3\u8BBA\u9700\u8981\u54EA\u4E9B\u524D\u63D0\u3002":"What assumptions does this conclusion require?","~\u8FDB\u7A0B           \u5230\u8FBE\u65F6\u95F4           \u8FD0\u884C\u65F6\u95F4           \u9996\u6B21\u54CD\u5E94           \u5B8C\u6210\u65F6\u95F4\nA              0                  5                  0                  8":`~Process        Arrival            Burst              Response           Finish
+A              0                  5                  0                  8`,\u7528:"Review ",\u4E32\u8BB2\u8FD9\u5B66\u671F\u7684\u77E5\u8BC6\u70B9:" as part of this course","\u6700\u540E\uFF0C\u5199\u5165\u6210\u529F\u5C31\u610F\u5473\u7740\u6587\u4EF6\u4FDD\u5B58\u597D\u4E86\u5417\uFF1F":"Does a successful write mean my file is safe on disk?",\u8BB2\u4E00\u4E0B:"Explain ",\u4E3E\u4F8B\u8BF4\u660E:"Give an example of ",\u590D\u4E60\u4E00\u4E0B:"Review ","\u3002":".","\u5468\u516D\u4E0B\u5348\u600E\u4E48\u5B89\u6392\uFF1F":"What should we do on Saturday afternoon?","\u6CBF\u6CB3\u8D70\u5230\u65E7\u4E66\u5E97\uFF0C\u518D\u53BB\u9644\u8FD1\u7684\u5496\u5561\u9986\u3002":"Walk along the river to the bookshop, then find a caf\xE9 nearby. ",\u5468\u672B\u8DEF\u7EBF:"Weekend route","\u4ECA\u665A\u5148\u51C6\u5907\u4EC0\u4E48\uFF1F":"What should I bring tonight?","\u5E26\u4E0A\u624B\u7ED8\u661F\u56FE\u3001\u94C5\u7B14\u548C\u5C0F\u624B\u7535\u3002\u627E\u4E00\u5904\u89C6\u91CE\u5F00\u9614\u7684\u5730\u65B9\uFF0C\u5148\u5728\u7EB8\u4E0A\u6807\u51FA\u65B9\u5411\u3002":"Bring a hand-drawn star chart, a pencil and a small flashlight. Find an open view and mark the compass points on paper. ","\u7B2C\u4E00\u6B21\u8BB0\u6708\u76F8\uFF0C\u8981\u753B\u5F97\u5F88\u51C6\u5417\uFF1F":"How precise should my first Moon sketch be?","\u5148\u753B\u4E00\u4E2A\u5706\uFF0C\u518D\u52FE\u51FA\u660E\u6697\u4EA4\u754C\u7EBF\u3002\u6BCF\u9694\u51E0\u665A\u5728\u540C\u4E00\u9875\u8BB0\u4E0B\u6240\u89C1\uFF0C\u5F62\u72B6\u7684\u53D8\u5316\u6BD4\u5355\u5F20\u753B\u7684\u7CBE\u7EC6\u7A0B\u5EA6\u66F4\u6709\u610F\u601D\u3002":"Start with a circle, then trace the boundary between light and dark. Repeat every few nights on the same page. The changing shapes matter more than a single perfect drawing. ","\u600E\u6837\u628A\u770B\u5230\u7684\u661F\u7A7A\u8BB0\u5728\u7EB8\u4E0A\uFF1F":"How do I sketch a star field?","\u628A\u7EB8\u6A2A\u8FC7\u6765\uFF0C\u5148\u7ED9\u5730\u5E73\u7EBF\u7559\u51FA\u56DB\u5206\u4E4B\u4E00\u3002\u661F\u56FE\u53EF\u4EE5\u4ECE\u4E09\u4E2A\u4EAE\u70B9\u5F00\u59CB\uFF0C\u4E0D\u5FC5\u4E00\u5F00\u59CB\u5C31\u8BA4\u51FA\u6240\u6709\u661F\u5EA7\u3002\n\n":`Turn the paper sideways and leave the bottom quarter for the horizon. Begin with three bright stars. You can identify constellations later.
+
+`,"\u9009\u4E00\u5904\u56FA\u5B9A\u7684\u5C4B\u810A\u6216\u5C71\u5CF0\uFF0C\u4F5C\u4E3A\u6BCF\u665A\u90FD\u80FD\u627E\u5230\u7684\u53C2\u7167\u3002":"Choose a roofline or peak as a reference you can find every night. ","\u5728\u89C6\u91CE\u4E2D\u6311\u4E09\u9897\u5BB9\u6613\u8FA8\u8BA4\u7684\u4EAE\u661F\uFF0C\u8F7B\u8F7B\u70B9\u51FA\u5B83\u4EEC\u7684\u4F4D\u7F6E\u3002":"Pick three recognizable bright stars and mark their positions lightly. ","\u7528\u94C5\u7B14\u6BD4\u8F83\u4E09\u6761\u8FB9\u7684\u76F8\u5BF9\u957F\u5EA6\u3002\u5148\u627E\u51FA\u6700\u957F\u7684\u4E00\u8FB9\uFF0C\u518D\u8865\u4E0A\u7B2C\u4E09\u4E2A\u9876\u70B9\u3002":"Compare the sides of your triangle with a pencil. Find the longest side, then add the third point. ","\u7528\u5B9E\u5FC3\u70B9\u6807\u51FA\u4EAE\u661F\uFF0C\u6DE1\u4E00\u70B9\u7684\u661F\u53EA\u9700\u8F7B\u8F7B\u4E00\u89E6\u3002":"Draw solid dots for bright stars and use a light touch for faint ones. ","\u5728\u4E09\u89D2\u5F62\u5916\u518D\u9009\u4E24\u9897\u661F\uFF0C\u6CBF\u7740\u76F8\u540C\u65B9\u5411\u6162\u6162\u62D3\u5C55\u3002":"Choose two stars outside the triangle and extend the pattern in the same direction. ","\u6807\u51FA\u4E91\u5C42\u906E\u4F4F\u7684\u533A\u57DF\uFF0C\u7559\u767D\u4E5F\u53EF\u4EE5\u662F\u4E00\u6761\u8BB0\u5F55\u3002":"Outline any clouds. Blank space can be a record too. ","\u7FFB\u56DE\u4E0A\u4E00\u9875\uFF0C\u628A\u4E24\u6B21\u89C2\u5BDF\u5230\u7684\u76F8\u5BF9\u4F4D\u7F6E\u5199\u5728\u8FB9\u4E0A\u3002":"Look at your previous page and note how the positions compare. ","\u8BD5\u7740\u7528\u4E00\u53E5\u8BDD\u8BB0\u4F4F\u8FD9\u4E2A\u5F62\u72B6\uFF0C\u6BD4\u5982\u4E00\u53EA\u659C\u7740\u98DE\u7684\u98CE\u7B5D\u3002":"Summarize the shape in one phrase, perhaps a kite flying at an angle. ","\u56DE\u5230\u5BA4\u5185\u540E\uFF0C\u518D\u5BF9\u7167\u661F\u56FE\u6DFB\u52A0\u540D\u79F0\u3002\u4FDD\u7559\u6700\u521D\u7684\u94C5\u7B14\u7EBF\uFF0C\u65B9\u4FBF\u8FFD\u6EAF\u3002":"Once indoors, use a chart to add names. Keep your first pencil marks, so you can retrace your steps. ","\u4E0B\u6B21\u56DE\u5230\u540C\u4E00\u5730\u70B9\uFF0C\u5148\u51ED\u8BB0\u5FC6\u91CD\u753B\uFF0C\u518D\u62AC\u5934\u6838\u5BF9\u3002":"Next time you visit the same spot, try drawing from memory, then look up and check. ","\u6708\u4EAE\u65C1\u8FB9\u7684\u4E91\u600E\u4E48\u753B\uFF1F":"How should I draw clouds near the Moon?","\u7528\u77ED\u7EBF\u753B\u51FA\u8FB9\u7F18\uFF0C\u518D\u7528\u6DE1\u6DE1\u7684\u659C\u7EBF\u6807\u51FA\u79FB\u52A8\u65B9\u5411\u3002":"Sketch the edges with short lines and use faint strokes to show movement. ","\u5982\u4F55\u6574\u7406\u8FD9\u51E0\u9875\u8BB0\u5F55\uFF1F":"How can I organize these pages?","\u628A\u540C\u4E00\u4E3B\u9898\u653E\u8FDB\u4E00\u4E2A\u7AE0\u8282\u3002\u4FDD\u7559\u89C2\u6D4B\u987A\u5E8F\uFF0C\u518D\u7528\u4E66\u7B7E\u6807\u8BB0\u60F3\u91CD\u8BFB\u7684\u6BB5\u843D\u3002":"Group related entries into a chapter. Keep them in observation order, and bookmark the passages you want to revisit. ",\u6708\u4E0B\u89C2\u6D4B\u65E5\u5FD7:"Moon journal",\u884C\u524D\u51C6\u5907:"Before you go",\u5173\u95ED\u5DE5\u5177:"Close tools",\u5207\u6362\u4E66\u7B7E:"Toggle bookmark",\u52A0\u5165\u7AE0\u8282:"Add to chapter"," \u8F6E\u5BF9\u8BDD\u3000\xB7\u3000":" turns \xB7 "," \u4E2A\u7AE0\u8282</p></div>":" chapters</p></div>","<small>\u5DF2\u9009 ":"<small>Selected ",\u65B0\u5EFA\u7AE0\u8282:"New chapter","\u6765\u6E90\u7AE0 + \u5206\u652F":"Source + Branch","\u4E0A\u7EA7 + \u5206\u652F":"Parent + Branch",\u672C\u7BC7:"Journal",\u81EA\u9009:"Custom",\u9884\u89C8\u8F93\u5165:"Preview",'<div class=compose><textarea rows=1 aria-label="\u63D0\u95EE" placeholder="\u5199\u4E0B\u65B0\u7684\u89C2\u5BDF\u6216\u95EE\u9898\u2026">':'<div class=compose><textarea rows=1 aria-label="Question" placeholder="Record a new observation\u2026\u2026">',\u76EE\u5F55:"Outline",\u7AE0\u8282:"Chapters",\u591A\u9009:"Select","<p class=empty>\u8FD9\u662F\u72EC\u7ACB\u7684\u8FFD\u95EE\u5206\u652F\u3002\u70B9\u51FB\u4E0B\u65B9\u300C\u9884\u89C8\u8F93\u5165\u300D\u67E5\u770B\u6765\u6E90\u7AE0\u8282\uFF0C\u6216\u5199\u4E0B\u7B2C\u4E00\u4E2A\u95EE\u9898\u3002</p>":"<p class=empty>This branch has its own history. Preview the source chapter below or ask your first question.</p>",\u4E34\u65F6\u5C55\u5F00:"Temporary",\u7BA1\u7406\u7AE0\u8282:"Manage chapter",\u6211\u7684\u63D0\u95EE:"My question",\u89C2\u6D4B\u52A9\u624B:"Field assistant",\u53D6\u6D88\u9009\u4E2D:"Deselect",\u9009\u4E2D:"Select",\u64CD\u4F5C:"Actions",\u627E\u4E0D\u5230\u76EE\u6807:"Target missing","\u672C\u5730\u6A21\u62DF \xB7 \u5F15\u7528\u4E86 ":"Local demo \xB7 Using "," \u6761\u5386\u53F2\u3002\n\n\u5173\u4E8E\u300C":` prior messages.
+
+About \u201C`,"\u300D\uFF0C\u53EF\u4EE5\u5206\u522B\u8BB0\u4E0B\u770B\u5230\u7684\u73B0\u8C61\u3001\u4F60\u7684\u63A8\u6D4B\u548C\u4E0B\u4E00\u6B21\u60F3\u9A8C\u8BC1\u7684\u95EE\u9898\u3002":"\u201D, record what you saw, your explanation and what to check next time. ",\u7B14\u8BB0\u4E0E\u5206\u652F:"Journals and branches",'<form><input required maxlength=40 aria-label="\u540D\u79F0" value="':'<form><input required maxlength=40 aria-label="Name" value="','"><button class=solid>\u786E\u8BA4</button></form>':'"><button class=solid>Confirm</button></form>',"\u4FDD\u5B58\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u672C\u5730\u7A7A\u95F4":"Save failed, check local storage",\u4EC5\u672C\u7BC7:"This journal","\u4E0A\u7EA7\u7B14\u8BB0 + \u5206\u652F":"Parent journal + Branch",\u9009\u62E9\u4E0A\u4E0B\u6587:"Choose context",\u4F7F\u7528\u9009\u4E2D\u6D88\u606F:"Use selected messages",\u68C0\u7D22\u6240\u6709\u7B14\u8BB0:"Search journals",'<input type=search placeholder="\u8F93\u5165\u5173\u952E\u8BCD" aria-label="\u641C\u7D22"><div id=hits></div>':'<input type=search placeholder="Enter a keyword" aria-label="Search"><div id=hits></div>',"<small>\u6CA1\u6709\u5339\u914D\u7684\u8BB0\u5F55</small>":"<small>No matching entries</small>","\u5DF2\u5F52\u5165\u7AE0\u8282\uFF0C\u8BF7\u5148\u89E3\u5305":"Already in a chapter, ungroup it first",\u5DF2\u52A0\u5165\u4E66\u7B7E:"Bookmarked",\u5DF2\u79FB\u9664\u4E66\u7B7E:"Bookmark removed","<small>\u6682\u65E0\u4E66\u7B7E</small>":"<small>No bookmarks yet</small>",\u5BF9\u8BDD\u76EE\u5F55:"Outline","<small>\u6682\u65E0\u63D0\u95EE</small>":"<small>No questions yet</small>",\u5DF2\u590D\u5236\u5168\u6587:"Copied full text",\u9009\u62E9\u5E76\u590D\u5236:"Select and copy","<small>\u901A\u8FC7\u591A\u9009\u521B\u5EFA\u7AE0\u8282</small>":"<small>Select messages to create a chapter</small>",\u4ECE\u672C\u7AE0\u8FFD\u95EE:"Start a branch",\u89E3\u5305\u5E76\u4FDD\u7559\u539F\u6587:"Ungroup and keep messages",\u65B0\u5EFA\u5206\u652F:"New branch"," \xB7 \u8FFD\u95EE":" \xB7 Follow-up",\u672C\u6B21\u8F93\u5165:"Input preview"," \u6761\u5386\u53F2 \xB7 ":" prior messages \xB7 "," \u5B57\u7B26 \xB7 \u672C\u5730\u6A21\u62DF</small>":" characters \xB7 Local demo</small>","<p>\u6765\u6E90\u5DF2\u4E0D\u53EF\u7528\uFF0C\u5DF2\u8DF3\u8FC7\u3002</p>":"<p>Source unavailable, skipped. </p>","\u64CD\u4F5C\u672A\u5B8C\u6210\uFF0C\u8BF7\u68C0\u67E5\u5B58\u50A8\u7A7A\u95F4\u6216\u91CD\u65B0\u6253\u5F00\u9875\u9762":"Could not finish, check storage or reopen the page",\u672C\u6B21\u4F7F\u7528\u4E34\u65F6\u5B58\u50A8:"Temporary storage only"};var q=typeof document>"u"?null:document.documentElement,Pe="foldchat:language:"+(q?.dataset.edition??"zh");function Ye(){if(!q)return!1;if(q.dataset.preview)return q.dataset.edition==="en";let e=new URLSearchParams(location.search).get("lang");if(e==="zh"||e==="en")return e==="en";try{return(localStorage.getItem(Pe)||q.dataset.edition)==="en"}catch{return q.dataset.edition==="en"}}var b=Ye();function l(e){return b?Le[e]??e:e}function ve(){b=!b,q&&(q.lang=b?"en":"zh-CN");try{localStorage.setItem(Pe,b?"en":"zh")}catch{}}q&&(q.lang=b?"en":"zh-CN");function Me(e){Object.assign(e,{samples:e.chats.map(t=>({chat:t.id,name:t.name,ids:t.m.map(a=>a.id)})),starterPack:e.packs[0]?.id,starterMark:e.marks[0]?.id})}function ee(e,t){let a=e;if(!a.samples)return;let f=t(),r;b=!b;try{r=t()}finally{b=!b}a.samples.forEach((u,x)=>{let i=e.chats.find(h=>h.id===u.chat),d=r.chats[x],p=f.chats[x];if(!i||!d||!p)return;i.name===d.name&&(i.name=p.name);let n=new Map(i.m.map(h=>[h.id,h]));u.ids.forEach((h,c)=>{let m=n.get(h);m&&d.m[c]&&p.m[c]&&JSON.stringify(m.b)===JSON.stringify(d.m[c].b)&&(m.b=p.m[c].b)})});let o=e.packs.find(u=>u.id===a.starterPack),s=e.marks.find(u=>u.id===a.starterMark);o&&o.name===r.packs[0]?.name&&(o.name=f.packs[0].name),s&&s.name===r.marks[0]?.name&&(s.name=f.marks[0].name)}var _e=Object.defineProperty,U=(e,t)=>{for(var a in t)_e(e,a,{get:t[a],enumerable:!0})},F={};U(F,{chat:()=>De,fromEntries:()=>ae,indexMessages:()=>K,make:()=>$e,toEntry:()=>j,uid:()=>N});var N=()=>crypto.randomUUID?.()??Array.from(crypto.getRandomValues(new Uint8Array(16)),e=>e.toString(16).padStart(2,"0")).join(""),$e=(e,t,...a)=>({id:N(),t:e,q:t,b:a}),De=e=>({id:N(),name:e,m:[],draft:"",time:Date.now()});function j(e){return{id:e.id,role:e.q?"user":"assistant",turn:e.t,content:e.b.map(t=>e.q||e.literal?t:t.replace(/^[#~]/,"")).join(`
+
+`),status:e.pending?"pending":e.stopped?"stopped":"complete"}}function ae(e,t,a){if(typeof e!="string"||!e.trim()||typeof t!="string")throw Error("Invalid chat");let f=new Set,r=a.map(o=>{if(typeof o.id!="string"||!o.id.trim()||o.id===e||o.role!=="user"&&o.role!=="assistant"||typeof o.content!="string"||o.status!==void 0&&!["complete","pending","stopped"].includes(o.status)||f.has(o.id)||typeof o.turn!="number"||!Number.isSafeInteger(o.turn)||o.turn<1)throw Error("Invalid entry (id, turn, role, content or status)");return f.add(o.id),{id:o.id,t:o.turn,q:o.role==="user",b:[o.content],pending:o.status==="pending",stopped:o.status==="stopped",literal:!0}});return{id:e,name:t,m:r,draft:"",time:0}}function K(e){let t=new Map;for(let a of e.m){if(!a.id||t.has(a.id))throw Error("Duplicate or empty message ID");t.set(a.id,a)}return t}var ea={};U(ea,{assign:()=>qe,project:()=>Z,remove:()=>Te,setFolded:()=>Fe});function Z(e,t){let a=K(e),f=new Map,r=new Map;for(let s of t)if(s.c===e.id){if(r.has(s.id)||!s.ids.length)throw Error("Duplicate or empty pack");r.set(s.id,0);for(let u of s.ids){if(f.has(u)||!a.has(u))throw Error("Invalid pack membership");f.set(u,s)}}let o=[];for(let s of e.m){let u=f.get(s.id),x=o.at(-1);if(u&&x?.p===u){x.m.push(s);continue}let i=u?r.get(u.id)+1:1;u&&r.set(u.id,i),o.push({p:u,m:[s],part:i,parts:1})}for(let s of o)s.p&&(s.parts=r.get(s.p.id));return o}function qe(e,t,a,f,r=!1){let o=K(e),s=new Set(f),u=t.find(d=>d.id===a.id);if(!a.id||!a.name.trim()||a.c!==e.id||u&&u.c!==e.id||!s.size)throw Error("Invalid target");for(let d of s)if(!o.has(d)||o.get(d)?.pending)throw Error("Invalid message");let x=new Set([...u?.ids??[],...s]),i=[];for(let d of t){if(d.id===a.id)continue;if(d.c!==e.id||!d.ids.some(n=>s.has(n))){i.push(d);continue}if(!r)throw Error("Explicit move required");let p=d.ids.filter(n=>!s.has(n));p.length&&i.push({...d,ids:p})}return i.push({...u??a,ids:e.m.filter(d=>x.has(d.id)).map(d=>d.id)}),Z(e,i),i}function Te(e,t,a){return e.flatMap(f=>{if(f.id!==t)return[f];let r=a?f.ids.filter(o=>o!==a):[];return r.length?[{...f,ids:r}]:[]})}function Fe(e,t,a,f){return e.map(r=>r.c===t&&(!f||r.id===f)?{...r,fold:a}:r)}var aa={};U(aa,{toggle:()=>Re});function Re(e,t,a){let f=!!a.turn,r=e.m.find(i=>i.id===a.messageId),o=f?e.m.find(i=>i.q&&i.t===r?.t):r;if(!r||!o||r.pending)throw Error("Bookmark target unavailable");let s=t.find(i=>i.c===e.id&&i.m===o.id&&i.turn===f);if(s)return{marks:t.filter(i=>i!==s),added:!1,bookmark:s};let u=f?0:a.block??0;if(!Number.isInteger(u)||u<0||u>=o.b.length||!a.id||t.some(i=>i.id===a.id))throw Error("Invalid bookmark");let x={id:a.id,c:e.id,m:o.id,k:u,turn:f,name:a.name?.trim()||j(o).content.slice(0,20)||"\u4E66\u7B7E"};return{marks:[x,...t],added:!0,bookmark:x}}var te={};U(te,{fork:()=>Oe,siblings:()=>Ee,tree:()=>He});function Ee(e,t){return e.filter(a=>a.parent===t.c&&a.sourcePack===t.id).sort((a,f)=>f.time-a.time)}function Oe(e,t,a){if(!e.some(r=>r.id===t.c))throw Error("Missing parent");return{...De(a?.trim()||t.name+" \xB7 \u8FFD\u95EE "+(Ee(e,t).length+1)),parent:t.c,sourcePack:t.id,sourceTitle:t.name,policy:t.policy?{...t.policy}:void 0}}function He(e){let t=[...e].sort((s,u)=>u.time-s.time),a=new Map(t.map(s=>[s.id,s]));if(a.size!==e.length)throw Error("Duplicate chat");let f=[],r=new Map,o=new Set;for(let s of t){let u=s,x=new Set;for(;u&&!o.has(u.id);){if(x.has(u.id))throw Error("Cycle in chat tree");x.add(u.id),u=u.parent?a.get(u.parent):void 0}for(let i of x)o.add(i);if(!s.parent||!a.has(s.parent)){f.push(s);continue}r.has(s.parent)||r.set(s.parent,[]),r.get(s.parent).push(s)}return{roots:f,children:r}}var ta={};U(ta,{locate:()=>re,search:()=>Ue});function re(e,t,a){let f=e.find(i=>i.id===a.c),r=f?.m.find(i=>i.id===a.m);if(!f||!r)return null;let o=a.turn?f.m.filter(i=>i.t===r.t):[r],s=new Set(o.map(i=>i.id)),u=t.filter(i=>i.c===f.id&&i.fold&&i.ids.some(d=>s.has(d))).map(i=>i.id),x=Number.isInteger(a.k)&&a.k>=0&&a.k<r.b.length?a.k:0;return{chat:f,message:r,block:x,matches:o,expand:u}}function Ue(e,t,a="both"){let f=[],r=t.trim().toLowerCase();if(r)for(let o of e)for(let s of o.m)s.pending||a==="q"&&!s.q||a==="a"&&s.q||s.b.forEach((u,x)=>{let i=s.q||s.literal?u:u.replace(/^[#~]/,""),d=i.toLowerCase().indexOf(r);d>=0&&f.push({c:o,m:s,k:x,b:i,i:d})});return f}var ra={};U(ra,{canAct:()=>Ge,createController:()=>fa,inspect:()=>Ie,swipe:()=>oa});function Ie(e,t,a,f=44){if(!e||!t)return null;let r=Math.min(t.bottom,a.bottom)-Math.max(t.top,a.top),o=Math.min(t.right,a.right)-Math.max(t.left,a.left);if(!(r>0&&o>0))return null;let s=t.bottom-a.top<f?"up":a.bottom-t.top<f?"down":"";return{binding:e,height:r,width:o,direction:s}}function oa(e,t,a){let f=Math.abs(e);return f<Math.abs(t)*1.6||f<28||f<48&&f/Math.max(1,a)<.5?null:e<0?"left":"right"}function Ge(e,t){return!!e&&e.id===t.id&&e.epoch===t.epoch}function fa(){let e=null,t=0;function a(){e=null}return{get current(){return e},open(f,r=0){if(!f||!Number.isInteger(r)||r<0)throw Error("Invalid target");return e=Object.freeze({id:f,k:r,epoch:++t}),e},close:a,measure(f,r,o){if(!Ge(e,f))return null;let s=Ie(e,r,o);return s||a(),s}}}var sa={};U(sa,{assembleContext:()=>J});function J(e){let{current:t,parent:a=[],packIds:f,policy:r,question:o}=e,s=[];if(r.mode==="custom"&&(!Array.isArray(r.ids)||r.ids.some(h=>typeof h!="string"||!h.trim())))throw Error("Custom context requires message IDs");let u=new Set(r.ids),x=new Set(f),i=new Set,d=[];function p(h,c){let m=h.filter(S=>(!c||c.has(S.id))&&(!S.status||S.status==="complete")),C=new Map(m.filter(S=>S.role==="assistant").map(S=>[S.turn,S.id]));for(let S of m)i.has(S.id)||r.mode!=="custom"&&S.role==="assistant"&&C.get(S.turn)!==S.id||(d.push(S),i.add(S.id))}switch(r.mode){case"none":break;case"custom":p(a,u),p(t,u),i.size<u.size&&s.push("missing-selection");break;case"pack":!f||!e.parent?s.push("missing-pack"):p(a,x),p(t);break;case"parent":e.parent||s.push("missing-parent"),p(a),p(t);break;case"current":p(t);break;default:throw new Error("Unknown context mode")}let n=d.map(({role:h,content:c})=>({role:h,content:c}));return o?.trim()&&n.push({role:"user",content:o.trim()}),{messages:n,sourceIds:d.map(h=>h.id),warnings:s,characters:n.reduce((h,c)=>h+Array.from(c.content).length,0)}}function Be(e){if(e.version!==1||!e.current)throw Error("Unsupported snapshot");let t=new Set;function a(r){if(typeof r!="string"||!r.trim()||t.has(r))throw Error("Missing or duplicate ID");t.add(r)}let f=new Map(e.chats.map(r=>[r.id,r]));if(!f.has(e.current))throw Error("Missing current chat");He(e.chats);for(let r of e.chats){if(a(r.id),typeof r.name!="string"||typeof r.draft!="string"||!Number.isFinite(r.time))throw Error("Invalid chat");if(r.policy&&J({current:[],policy:r.policy}),r.parent&&!f.has(r.parent))throw Error("Missing parent");for(let o of r.m)if(a(o.id),typeof o.q!="boolean"||!Number.isSafeInteger(o.t)||o.t<1||o.pending!==void 0&&typeof o.pending!="boolean"||o.stopped!==void 0&&typeof o.stopped!="boolean"||o.stopped&&o.pending||!Array.isArray(o.b)||!o.b.length||o.b.some(s=>typeof s!="string"))throw Error("Invalid message");Z(r,e.packs)}for(let r of e.packs)if(a(r.id),!f.has(r.c))throw Error("Missing pack owner");for(let r of e.marks){a(r.id);let o=re(e.chats,[],r);if(!o||o.block!==r.k||typeof r.turn!="boolean")throw Error("Invalid bookmark target")}}function oe(e){if(e.persist?.constructor.name==="AsyncFunction")throw Error("persist must be synchronous");let t=structuredClone(e.initial),a="version"in t?t:{version:1,chats:[t],packs:[],marks:[],current:t.id};Be(a);let f=new Set,r=!1,o=!1;function s(){return a.chats.find(d=>d.id===a.current)}function u(d){let p=a.packs.find(n=>n.c===a.current&&n.id===d);if(!p)throw Error("Unknown pack in this chat");return p}function x(d,p,n=p.current??a.current){if(o||r)throw Error("Session disposed or nested update");r=!0;try{let h={...a,...p};d!=="fold"&&Be(h);let c=e.persist?.(structuredClone(h));if(c&&typeof c.then=="function")throw Promise.resolve(c).catch(()=>{}),Error("persist must be synchronous");a=h;for(let m of[...f])try{m({type:d,current:a.current,chatId:n})}catch(C){try{e.onListenerError?.(C)}catch{}}}finally{r=!1}}function i(d=""){let p=s(),n=a.chats.find(c=>c.id===p.parent),h=a.packs.find(c=>c.id===p.sourcePack&&c.c===p.parent);return J({current:p.m.map(j),parent:n?.m.map(j),packIds:h?.ids,policy:p.policy??{mode:p.sourcePack?"pack":"current"},question:d})}return{snapshot:()=>structuredClone(a),rows(d=0,p){if(!Number.isSafeInteger(d)||d<0||p!==void 0&&(!Number.isSafeInteger(p)||p<0))throw Error("Invalid row window");let n=Z(s(),a.packs);return structuredClone(p===void 0&&d===0?n:n.slice(d,p===void 0?void 0:d+p))},context:i,subscribe(d){if(o)throw Error("Session disposed");return f.add(d),()=>{f.delete(d)}},dispose(){o=!0,f.clear()},open(d){x("open",{current:d})},addChat(d){if(d.parent||d.sourcePack)throw Error("Expected a root chat");return x("addChat",{chats:[...a.chats,structuredClone(d)]},d.id),d.id},updateMessage(d,p,n,h="pending"){let c=a.chats.find(T=>T.id===d),m=c?.m.find(T=>T.id===p);if(!c||!m||m.q||!m.pending)throw Error("Expected a pending assistant reply");let C=ae(c.id,c.name,[{id:m.id,role:"assistant",turn:m.t,content:n,status:h}]).m[0],S={...c,time:Date.now(),m:c.m.map(T=>T===m?C:T)};x("update",{chats:a.chats.map(T=>T===c?S:T)},d)},append(d,p=a.current){let n=a.chats.find(m=>m.id===p);if(!n)throw Error("Unknown chat");let h=ae(n.id,n.name,d).m;if(!h.length)throw Error("Expected messages");let c={...n,m:[...n.m,...h],time:Date.now()};K(c),x("append",{chats:a.chats.map(m=>m===n?c:m)},p)},group(d,p,n={}){let h=n.packId?u(n.packId):{id:N(),name:d.trim(),c:a.current,ids:[],fold:n.fold??!1};return x("pack",{packs:qe(s(),a.packs,h,p,n.move)}),h.id},fold(d,p){if(p!==void 0&&typeof p!="boolean")throw Error("Invalid fold state");let n=u(d);x("fold",{packs:Fe(a.packs,a.current,p??!n.fold,d)})},unpack(d,p){u(d),x("unpack",{packs:Te(a.packs,d,p)})},bookmark(d,p={}){let n=Re(s(),a.marks,{...p,messageId:d,id:N()});return x("bookmark",{marks:n.marks}),n.added},branch(d,p){let n=Oe(a.chats,u(d),p);return x("fork",{chats:[...a.chats,n],current:n.id}),n.id},setPolicy(d){let p=s();J({current:[],policy:d}),x("policy",{chats:a.chats.map(n=>n===p?{...n,policy:structuredClone(d)}:n)})},find(d){return Ue(a.chats,d).map(({c:p,m:n,b:h,k:c,i:m})=>({chatId:p.id,messageId:n.id,text:h,block:c,offset:m}))},resolve(d,p,n=0,h=!1){let c=re(a.chats,a.packs,{m:p,c:d,k:n,turn:h});return c?{chatId:d,messageId:p,block:c.block,expand:c.expand,matches:c.matches.map(m=>m.id)}:null}}}var ya=Object.freeze({folding:!0,bookmarks:!0,branching:!0,navigation:!0,floatingActions:!0,context:!0});function la(e,t,a,f=44){if(!e||!t)return null;let r=Math.min(t.bottom,a.bottom)-Math.max(t.top,a.top),o=Math.min(t.right,a.right)-Math.max(t.left,a.left);if(!(r>0&&o>0))return null;let s=t.bottom-a.top<f?"up":a.bottom-t.top<f?"down":"";return{binding:e,height:r,width:o,direction:s}}function da(e,t,a){let f=Math.abs(e);return f<Math.abs(t)*1.6||f<28||f<48&&f/Math.max(1,a)<.5?null:e<0?"left":"right"}function ua(e,t){return!!e&&e.id===t.id&&e.epoch===t.epoch}function pa(){let e=null,t=0;function a(){e=null}return{get current(){return e},open(f,r=0){if(!f||!Number.isInteger(r)||r<0)throw Error("Invalid target");return e=Object.freeze({id:f,k:r,epoch:++t}),e},close:a,measure(f,r,o){if(!ua(e,f))return null;let s=la(e,r,o);return s||a(),s}}}function ze({viewport:e,lookup:t,render:a,edge:f=28}){let r=pa(),o=new AbortController,s={signal:o.signal},u,x=0;function i(){u=void 0,r.close(),a(null)}function d(){let m=r.current;if(!m)return null;let C=t(m.id);return!C||!e.contains(C)||!r.measure(m,C.getBoundingClientRect(),e.getBoundingClientRect())?(i(),null):m}function p(m){if(o.signal.aborted)return;r.open(m);let C=d();C&&a(C)}function n(){x||(x=requestAnimationFrame(()=>{x=0,d()}))}let h=new ResizeObserver(n);h.observe(e);let c=new MutationObserver(n);return c.observe(e,{childList:!0,subtree:!0}),e.addEventListener("scroll",n,{...s,passive:!0}),window.addEventListener("resize",n,s),e.addEventListener("pointerdown",m=>{if(u=void 0,!m.isPrimary||m.button!==0||m.clientX<f||m.clientX>innerWidth-f||window.getSelection()?.toString())return;let C=m.target;if(C.closest("button,input,textarea,a,pre,table,[data-no-swipe]"))return;let S=C.closest("[data-message]")?.dataset.message;S&&(u={id:S,x:m.clientX,y:m.clientY,t:m.timeStamp,top:e.scrollTop,pointer:m.pointerId})},s),e.addEventListener("pointermove",m=>{if(!u||u.pointer!==m.pointerId)return;let C=Math.abs(m.clientX-u.x),S=Math.abs(m.clientY-u.y);if(Math.abs(e.scrollTop-u.top)>4||S>10&&C<1.6*S){u=void 0;return}C>10&&C>=1.6*S&&(e.setPointerCapture(m.pointerId),window.getSelection()?.removeAllRanges())},s),e.addEventListener("pointerup",m=>{let C=u;u=void 0,!(!C||C.pointer!==m.pointerId||Math.abs(e.scrollTop-C.top)>4)&&da(m.clientX-C.x,m.clientY-C.y,m.timeStamp-C.t)==="left"&&p(C.id)},s),e.addEventListener("pointercancel",()=>u=void 0,s),window.addEventListener("keydown",m=>{m.key==="Escape"&&i()},s),{open:p,current:d,close:i,dispose(){o.abort(),h.disconnect(),c.disconnect(),cancelAnimationFrame(x),i()}}}var Ne={xmlns:"http://www.w3.org/2000/svg",width:24,height:24,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor","stroke-width":2,"stroke-linecap":"round","stroke-linejoin":"round"};var Ve=([e,t,a])=>{let f=document.createElementNS("http://www.w3.org/2000/svg",e);return Object.keys(t).forEach(r=>{f.setAttribute(r,String(t[r]))}),a?.length&&a.forEach(r=>{let o=Ve(r);f.appendChild(o)}),f},fe=(e,t={})=>{let f={...Ne,...t};return Ve(["svg",f,e])};var se=[["path",{d:"m5 12 7-7 7 7"}],["path",{d:"M12 19V5"}]];var le=[["path",{d:"M12 5v16"}],["path",{d:"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"}]];var de=[["path",{d:"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"}]];var ue=[["path",{d:"M18 6 7 17l-5-5"}],["path",{d:"m22 10-7.5 7.5L13 16"}]];var pe=[["path",{d:"M20 6 9 17l-5-5"}]];var ie=[["path",{d:"m6 9 6 6 6-6"}]];var ne=[["path",{d:"m9 18 6-6-6-6"}]];var me=[["circle",{cx:"12",cy:"12",r:"10"}],["path",{d:"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"}]];var xe=[["rect",{width:"14",height:"14",x:"8",y:"8",rx:"2",ry:"2"}],["path",{d:"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"}]];var Q=[["circle",{cx:"12",cy:"12",r:"1"}],["circle",{cx:"19",cy:"12",r:"1"}],["circle",{cx:"5",cy:"12",r:"1"}]];var ce=[["path",{d:"M15 6a9 9 0 0 0-9 9V3"}],["circle",{cx:"18",cy:"6",r:"3"}],["circle",{cx:"6",cy:"18",r:"3"}]];var Y=[["path",{d:"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"}],["path",{d:"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"}],["path",{d:"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"}]];var he=[["path",{d:"M4 5h16"}],["path",{d:"M4 12h16"}],["path",{d:"M4 19h16"}]];var ge=[["path",{d:"M5 12h14"}],["path",{d:"M12 5v14"}]];var Ce=[["path",{d:"m21 21-4.34-4.34"}],["circle",{cx:"11",cy:"11",r:"8"}]];var Se=[["path",{d:"M18 6 6 18"}],["path",{d:"m6 6 12 12"}]];var Je=Object.fromEntries(Object.entries({Menu:he,Search:Ce,Bookmark:de,ChevronDown:ie,ChevronRight:ne,GitBranch:ce,Layers:Y,CheckCheck:ue,Ellipsis:Q,X:Se,Copy:xe,ArrowUp:se,Check:pe,Compass:me,Plus:ge,BookOpen:le}).map(([e,t])=>[e,fe(t).outerHTML])),D=e=>document.querySelector(e);D("header").innerHTML=D("header").innerHTML.replace(/@(\w+)/g,(e,t)=>Je[t]);var E=D("#scroll"),Ke=D("#paper"),we=D("aside"),ke=D("footer"),y=D("dialog"),P=e=>e.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;"),v=(e,t,a="",f="",r="",o=!0)=>'<button data-act="'+e+'" data-id="'+P(f)+'" aria-label="'+P(t)+'" class="'+r+'">'+(Je[a]||"")+(o?P(t):"")+"</button>",A=(e,t,a,f="",r="")=>v(e,t,a,f,r,!1),M=(e,t,a,f="",r="")=>v(e,t,a,f,"line "+r),be="foldchat:field-notes:v06";function V(){let e=[[l("\u4ECA\u665A\u5148\u51C6\u5907\u4EC0\u4E48\uFF1F"),l("\u5E26\u4E0A\u624B\u7ED8\u661F\u56FE\u3001\u94C5\u7B14\u548C\u5C0F\u624B\u7535\u3002\u627E\u4E00\u5904\u89C6\u91CE\u5F00\u9614\u7684\u5730\u65B9\uFF0C\u5148\u5728\u7EB8\u4E0A\u6807\u51FA\u65B9\u5411\u3002")],[l("\u7B2C\u4E00\u6B21\u8BB0\u6708\u76F8\uFF0C\u8981\u753B\u5F97\u5F88\u51C6\u5417\uFF1F"),l("\u5148\u753B\u4E00\u4E2A\u5706\uFF0C\u518D\u52FE\u51FA\u660E\u6697\u4EA4\u754C\u7EBF\u3002\u6BCF\u9694\u51E0\u665A\u5728\u540C\u4E00\u9875\u8BB0\u4E0B\u6240\u89C1\uFF0C\u5F62\u72B6\u7684\u53D8\u5316\u6BD4\u5355\u5F20\u753B\u7684\u7CBE\u7EC6\u7A0B\u5EA6\u66F4\u6709\u610F\u601D\u3002")],[l("\u600E\u6837\u628A\u770B\u5230\u7684\u661F\u7A7A\u8BB0\u5728\u7EB8\u4E0A\uFF1F"),l(`\u628A\u7EB8\u6A2A\u8FC7\u6765\uFF0C\u5148\u7ED9\u5730\u5E73\u7EBF\u7559\u51FA\u56DB\u5206\u4E4B\u4E00\u3002\u661F\u56FE\u53EF\u4EE5\u4ECE\u4E09\u4E2A\u4EAE\u70B9\u5F00\u59CB\uFF0C\u4E0D\u5FC5\u4E00\u5F00\u59CB\u5C31\u8BA4\u51FA\u6240\u6709\u661F\u5EA7\u3002
+
+`)+[l("\u9009\u4E00\u5904\u56FA\u5B9A\u7684\u5C4B\u810A\u6216\u5C71\u5CF0\uFF0C\u4F5C\u4E3A\u6BCF\u665A\u90FD\u80FD\u627E\u5230\u7684\u53C2\u7167\u3002"),l("\u5728\u89C6\u91CE\u4E2D\u6311\u4E09\u9897\u5BB9\u6613\u8FA8\u8BA4\u7684\u4EAE\u661F\uFF0C\u8F7B\u8F7B\u70B9\u51FA\u5B83\u4EEC\u7684\u4F4D\u7F6E\u3002"),l("\u7528\u94C5\u7B14\u6BD4\u8F83\u4E09\u6761\u8FB9\u7684\u76F8\u5BF9\u957F\u5EA6\u3002\u5148\u627E\u51FA\u6700\u957F\u7684\u4E00\u8FB9\uFF0C\u518D\u8865\u4E0A\u7B2C\u4E09\u4E2A\u9876\u70B9\u3002"),l("\u7528\u5B9E\u5FC3\u70B9\u6807\u51FA\u4EAE\u661F\uFF0C\u6DE1\u4E00\u70B9\u7684\u661F\u53EA\u9700\u8F7B\u8F7B\u4E00\u89E6\u3002"),l("\u5728\u4E09\u89D2\u5F62\u5916\u518D\u9009\u4E24\u9897\u661F\uFF0C\u6CBF\u7740\u76F8\u540C\u65B9\u5411\u6162\u6162\u62D3\u5C55\u3002"),l("\u6807\u51FA\u4E91\u5C42\u906E\u4F4F\u7684\u533A\u57DF\uFF0C\u7559\u767D\u4E5F\u53EF\u4EE5\u662F\u4E00\u6761\u8BB0\u5F55\u3002"),l("\u7FFB\u56DE\u4E0A\u4E00\u9875\uFF0C\u628A\u4E24\u6B21\u89C2\u5BDF\u5230\u7684\u76F8\u5BF9\u4F4D\u7F6E\u5199\u5728\u8FB9\u4E0A\u3002"),l("\u8BD5\u7740\u7528\u4E00\u53E5\u8BDD\u8BB0\u4F4F\u8FD9\u4E2A\u5F62\u72B6\uFF0C\u6BD4\u5982\u4E00\u53EA\u659C\u7740\u98DE\u7684\u98CE\u7B5D\u3002"),l("\u56DE\u5230\u5BA4\u5185\u540E\uFF0C\u518D\u5BF9\u7167\u661F\u56FE\u6DFB\u52A0\u540D\u79F0\u3002\u4FDD\u7559\u6700\u521D\u7684\u94C5\u7B14\u7EBF\uFF0C\u65B9\u4FBF\u8FFD\u6EAF\u3002"),l("\u4E0B\u6B21\u56DE\u5230\u540C\u4E00\u5730\u70B9\uFF0C\u5148\u51ED\u8BB0\u5FC6\u91CD\u753B\uFF0C\u518D\u62AC\u5934\u6838\u5BF9\u3002")].map((f,r)=>String(r+1).padStart(2,"0")+"   "+f).join(`
+
+`)],[l("\u6708\u4EAE\u65C1\u8FB9\u7684\u4E91\u600E\u4E48\u753B\uFF1F"),l("\u7528\u77ED\u7EBF\u753B\u51FA\u8FB9\u7F18\uFF0C\u518D\u7528\u6DE1\u6DE1\u7684\u659C\u7EBF\u6807\u51FA\u79FB\u52A8\u65B9\u5411\u3002")],[l("\u5982\u4F55\u6574\u7406\u8FD9\u51E0\u9875\u8BB0\u5F55\uFF1F"),l("\u628A\u540C\u4E00\u4E3B\u9898\u653E\u8FDB\u4E00\u4E2A\u7AE0\u8282\u3002\u4FDD\u7559\u89C2\u6D4B\u987A\u5E8F\uFF0C\u518D\u7528\u4E66\u7B7E\u6807\u8BB0\u60F3\u91CD\u8BFB\u7684\u6BB5\u843D\u3002")]],t=F.fromEntries("night",l("\u6708\u4E0B\u89C2\u6D4B\u65E5\u5FD7"),e.flatMap(([f,r],o)=>[{id:"q"+o,role:"user",content:f,turn:o+1},{id:"a"+o,role:"assistant",content:r,turn:o+1}])),a=oe({initial:t});return a.group(l("\u884C\u524D\u51C6\u5907"),["q0","a0"],{fold:!0}),a.bookmark("a0"),a.snapshot()}var $=!!document.documentElement.dataset.preview,X=$;function ia(){if($)return V();try{let t=localStorage.getItem(be);if(t){let a=JSON.parse(t);return ee(a,V),a}}catch{X=!0}let e=V();return Me(e),e}function ye(e){return oe({initial:e,persist(t){X||localStorage.setItem(be,JSON.stringify(t))}})}function na(){try{return ye(ia())}catch{return X=!0,ye(V())}}var k=na(),w=k.snapshot(),g=w.chats.find(e=>e.id===w.current),L=new Set,R=!1,z=new Set,W=new Map,We=0,I="";function H(e){let t=D("output");t.textContent=e,t.hidden=!1,clearTimeout(We),We=window.setTimeout(()=>t.hidden=!0,2400)}function B(e,t){G.close(),D("output").hidden=!0,y.innerHTML="<div class=row><h2>"+P(e)+"</h2>"+A("close",l("\u5173\u95ED"),"X")+"</div>"+t,y.open||y.showModal(),y.scrollTop=0}var G=ze({viewport:E,lookup:e=>document.getElementById("msg-"+e)?.querySelector(".text")??null,render(e){document.getElementById("msg-"+I)?.classList.remove("linked"),I=e?.id??"",we.hidden=!e,e&&(document.getElementById("msg-"+I)?.classList.add("linked"),we.innerHTML=A("hide",l("\u5173\u95ED\u5DE5\u5177"),"X")+"<small>#"+(g.m.findIndex(t=>t.id===I)+1)+"</small>"+A("mark",l("\u5207\u6362\u4E66\u7B7E"),"Bookmark",I)+A("copy",l("\u590D\u5236\u5168\u6587"),"Copy",I)+A("select",l("\u52A0\u5165\u7AE0\u8282"),"Layers",I))}});function ma(){return'<div class=hero><svg viewBox="0 0 230 160" aria-hidden="true">'+Array.from({length:46},(t,a)=>'<circle cx="'+a*79%227+'" cy="'+a*a*47%157+'" r="'+(a%4===0?1.1:.55)+'" fill="#fbe6bd" opacity=".7"/>').join("")+'<g fill="none" stroke="#aab7cb" opacity=".46" stroke-width=".65"><ellipse cx="158" cy="70" rx="96" ry="25" transform="rotate(-32 158 70)"/><circle cx="158" cy="70" r="54"/><path d="M60 138L97 106L134 135L195 111L224 149"/></g><path fill="#ffdc93" d="M175 36 A38 38 0 1 0 191 92 A35 35 0 0 1 175 36"/><path fill="#fff7e2" d="M204 33l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/><path fill="#101e35" d="M0 160L90 141L124 147L160 133L180 138L218 119L230 124V160Z"/></svg><small>'+(g.parent?"BRANCH":"OBSERVATION")+" / "+String(w.chats.indexOf(g)+1).padStart(2,"0")+"</small><h1>"+P(g.name)+"</h1><p>"+g.m.filter(t=>t.q).length+l(" \u8F6E\u5BF9\u8BDD\u3000\xB7\u3000")+w.packs.filter(t=>t.c===g.id).length+l(" \u4E2A\u7AE0\u8282</p></div>")}function Ae(){if(R){ke.innerHTML=v("cancel",l("\u53D6\u6D88"),"X")+l("<small>\u5DF2\u9009 ")+L.size+l(" \u6761</small>")+v("group",l("\u65B0\u5EFA\u7AE0\u8282"),"Layers","","solid");return}let e=g.policy?.mode??(g.parent?"pack":"current"),t={pack:l("\u6765\u6E90\u7AE0 + \u5206\u652F"),parent:l("\u4E0A\u7EA7 + \u5206\u652F"),current:l("\u672C\u7BC7"),none:l("\u4E0D\u5E26\u5386\u53F2"),custom:l("\u81EA\u9009")}[e];ke.innerHTML=v("policy",t+" \xB7 "+k.context().sourceIds.length+l(" \u6761"),"Layers","","small")+v("preview",l("\u9884\u89C8\u8F93\u5165"),"BookOpen","","small")+l('<div class=compose><textarea rows=1 aria-label="\u63D0\u95EE" placeholder="\u5199\u4E0B\u65B0\u7684\u89C2\u5BDF\u6216\u95EE\u9898\u2026">')+P(W.get(g.id)??"")+"</textarea>"+A("send",l("\u53D1\u9001"),"ArrowUp","","solid")+"</div>";let a=ke.querySelector("textarea");a.oninput=()=>{W.set(g.id,a.value),a.style.height="auto",a.style.height=a.scrollHeight+"px"},a.onkeydown=f=>{f.key==="Enter"&&!f.isComposing&&!f.shiftKey&&(f.preventDefault(),Ze())}}function O(){G.close(),w=k.snapshot(),g=w.chats.find(a=>a.id===w.current),E.toggleAttribute("data-no-swipe",R);let e=E.scrollTop;document.title=b?"Night Notes \xB7 FoldChat":"\u661F\u91CE\u624B\u8BB0 \xB7 FoldChat",D("header").innerHTML=A("tree",b?"Journals":"\u4F1A\u8BDD\u5206\u652F","Menu")+"<b>"+(b?"Night Notes":"\u661F\u91CE\u624B\u8BB0")+"</b><span>FIELD NOTES</span>"+($?"":v("language",b?"\u4E2D\u6587":"EN"))+A("find",b?"Search":"\u68C0\u7D22","Search")+A("marks",l("\u4E66\u7B7E"),"Bookmark"),Qe();let t=ma()+"<nav>"+v("index",l("\u76EE\u5F55"),"Compass")+v("packs",l("\u7AE0\u8282"),"Layers")+v("select",l("\u591A\u9009"),"CheckCheck")+"</nav>";g.m.length||(t+=l("<p class=empty>\u8FD9\u662F\u72EC\u7ACB\u7684\u8FFD\u95EE\u5206\u652F\u3002\u70B9\u51FB\u4E0B\u65B9\u300C\u9884\u89C8\u8F93\u5165\u300D\u67E5\u770B\u6765\u6E90\u7AE0\u8282\uFF0C\u6216\u5199\u4E0B\u7B2C\u4E00\u4E2A\u95EE\u9898\u3002</p>"));for(let{m:a,p:f,part:r,parts:o}of k.rows()){if(f){let s=f.fold&&!z.has(f.id);if(t+="<div class=pack>"+v("fold",f.name,s?"ChevronRight":"ChevronDown",f.id)+"<small>"+(z.has(f.id)?l("\u4E34\u65F6\u5C55\u5F00"):o>1?r+"/"+o+l(" \u6BB5"):f.ids.length+l(" \u6761"))+"</small>"+A("pack",l("\u7BA1\u7406\u7AE0\u8282"),"Ellipsis",f.id)+"</div>",s)continue}for(let s of a){let u=P(s.id),x=L.has(s.id),i=w.marks.some(d=>d.m===s.id);t+='<article id="msg-'+u+'" data-message="'+u+'" class="'+(s.q?"user":"note")+(x?" checked":"")+'"><div class=row><small class=tag>'+String(s.t).padStart(2,"0")+" / "+(s.q?l("\u6211\u7684\u63D0\u95EE"):l("\u89C2\u6D4B\u52A9\u624B"))+"</small>"+(R?A("pick",x?l("\u53D6\u6D88\u9009\u4E2D"):l("\u9009\u4E2D"),x?"Check":"Plus",s.id):A("mark",i?l("\u79FB\u9664\u4E66\u7B7E"):l("\u6DFB\u52A0\u4E66\u7B7E"),"Bookmark",s.id,i?"marked":"")+A("rail",l("\u64CD\u4F5C"),"Ellipsis",s.id))+"</div><div class=text>"+P(F.toEntry(s).content)+"</div></article>"}}Ke.innerHTML=t,Ae(),E.scrollTop=e}function xa(e,t){let a=k.resolve(e,t);if(!a)return H(l("\u627E\u4E0D\u5230\u76EE\u6807"));y.close(),z=new Set(a.expand),R=!1,L.clear(),g.id!==e?k.open(e):O();let f=document.getElementById("msg-"+t);f.scrollIntoView({block:"start"}),f.classList.add("highlight"),setTimeout(()=>f.classList.remove("highlight"),1500)}function Ze(){let e=W.get(g.id)?.trim();if(!e)return;let t=k.context(e),a=1+Math.max(0,...g.m.map(r=>r.t)),f=l("\u672C\u5730\u6A21\u62DF \xB7 \u5F15\u7528\u4E86 ")+t.sourceIds.length+l(` \u6761\u5386\u53F2\u3002
+
+\u5173\u4E8E\u300C`)+e.slice(0,40)+l("\u300D\uFF0C\u53EF\u4EE5\u5206\u522B\u8BB0\u4E0B\u770B\u5230\u7684\u73B0\u8C61\u3001\u4F60\u7684\u63A8\u6D4B\u548C\u4E0B\u4E00\u6B21\u60F3\u9A8C\u8BC1\u7684\u95EE\u9898\u3002");k.append([{id:F.uid(),role:"user",turn:a,content:e},{id:F.uid(),role:"assistant",turn:a,content:f}]),W.delete(g.id),Ae(),E.scrollTop=E.scrollHeight}function ca(){let{roots:e,children:t}=te.tree(w.chats);function a(f,r=0){return'<div style="padding-left:'+Math.min(r*14,56)+'px">'+M("open",f.name,f.parent?"GitBranch":"BookOpen",f.id,f===g?"active":"")+"</div>"+(t.get(f.id)??[]).map(o=>a(o,r+1)).join("")}B(l("\u7B14\u8BB0\u4E0E\u5206\u652F"),e.map(f=>a(f)).join(""))}function Xe(e,t,a){B(e,l('<form><input required maxlength=40 aria-label="\u540D\u79F0" value="')+P(t)+l('"><button class=solid>\u786E\u8BA4</button></form>'));let f=y.querySelector("input");f.select(),y.querySelector("form").onsubmit=r=>{if(r.preventDefault(),f.value.trim())try{a(f.value.trim()),y.close()}catch{H(l("\u4FDD\u5B58\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u672C\u5730\u7A7A\u95F4"))}}}function ha(){let e=["current",...g.parent?["pack","parent"]:[],"custom","none"],t={current:l("\u4EC5\u672C\u7BC7"),pack:l("\u6765\u6E90\u7AE0 + \u5206\u652F"),parent:l("\u4E0A\u7EA7\u7B14\u8BB0 + \u5206\u652F"),none:l("\u4E0D\u5E26\u5386\u53F2"),custom:l("\u81EA\u9009\u6D88\u606F")},a=g.policy?.mode??(g.parent?"pack":"current");B(l("\u4E0A\u4E0B\u6587"),e.map(f=>M("mode",t[f],f===a?"Check":"",f,f===a?"active":"")).join(""))}function ga(){let e=w.chats.filter(t=>t===g||t.id===g.parent).flatMap(t=>t.m);B(l("\u9009\u62E9\u4E0A\u4E0B\u6587"),e.map(t=>'<label><input type=checkbox value="'+P(t.id)+'" '+(g.policy?.ids?.includes(t.id)?"checked":"")+">"+P(F.toEntry(t).content.slice(0,50))+"</label>").join("")+v("use",l("\u4F7F\u7528\u9009\u4E2D\u6D88\u606F"),"Check","","solid"))}function Ca(){B(l("\u68C0\u7D22\u6240\u6709\u7B14\u8BB0"),l('<input type=search placeholder="\u8F93\u5165\u5173\u952E\u8BCD" aria-label="\u641C\u7D22"><div id=hits></div>'));let e=y.querySelector("input");e.focus(),e.oninput=()=>{D("#hits").innerHTML=k.find(e.value).map(t=>M("jump",t.text.slice(Math.max(0,t.offset-12),t.offset+42),"Search",t.messageId)).join("")||l("<small>\u6CA1\u6709\u5339\u914D\u7684\u8BB0\u5F55</small>")}}function je(e){if(w.packs.some(a=>a.ids.includes(e)))return H(l("\u5DF2\u5F52\u5165\u7AE0\u8282\uFF0C\u8BF7\u5148\u89E3\u5305"));L.has(e)?L.delete(e):L.add(e);let t=document.getElementById("msg-"+e);t.classList.toggle("checked",L.has(e)),t.querySelector("button").outerHTML=A("pick",L.has(e)?l("\u53D6\u6D88\u9009\u4E2D"):l("\u9009\u4E2D"),L.has(e)?"Check":"Plus",e),Ae()}var _=document.createElement("nav");_.id="notebookNav";document.body.append(_);function Qe(){if(innerWidth<960){_.innerHTML="";return}_.innerHTML="<h3>"+l("\u7B14\u8BB0\u4E0E\u5206\u652F")+"</h3>"+w.chats.map(e=>M("open",e.name,e.parent?"GitBranch":"BookOpen",e.id,e.id===g.id?"active":"")).join("")+"<h3>"+l("\u76EE\u5F55")+"</h3>"+g.m.filter(e=>e.q).map(e=>M("jump",e.b[0].slice(0,64),"",e.id)).join("")}window.addEventListener("resize",Qe);k.subscribe(()=>O());document.onclick=async e=>{let t=e.target,a=t.closest("button"),f=a?.dataset.act,r=a?.dataset.id??"";if(t===y){let o=y.getBoundingClientRect();(e.clientX<o.left||e.clientX>o.right||e.clientY<o.top||e.clientY>o.bottom)&&y.close();return}if(we.contains(t)){let o=G.current();if(!o||r&&r!==o.id)return}if(R&&t.closest("article"))return je(t.closest("article").dataset.message);if(!f){a||G.close();return}try{switch(f){case"language":{ve(),ee(w,V),k.dispose(),k=ye(w),k.subscribe(()=>O()),O(),X||localStorage.setItem(be,JSON.stringify(w));break}case"tree":ca();break;case"find":Ca();break;case"close":y.close();break;case"hide":G.close();break;case"open":R=!1,L.clear(),y.close(),z.clear(),k.open(r),E.scrollTop=0;break;case"jump":{let o=w.chats.find(s=>s.m.some(u=>u.id===r));o&&xa(o.id,r);break}case"mark":k.bookmark(r),H(w.marks.some(o=>o.m===r)?l("\u5DF2\u52A0\u5165\u4E66\u7B7E"):l("\u5DF2\u79FB\u9664\u4E66\u7B7E"));break;case"marks":B(l("\u4E66\u7B7E"),w.marks.map(o=>M("jump",o.name,"Bookmark",o.m)).join("")||l("<small>\u6682\u65E0\u4E66\u7B7E</small>"));break;case"index":B(l("\u5BF9\u8BDD\u76EE\u5F55"),g.m.filter(o=>o.q).map(o=>M("jump",o.t+" \xB7 "+o.b[0],"",o.id)).join("")||l("<small>\u6682\u65E0\u63D0\u95EE</small>"));break;case"rail":G.open(r);break;case"copy":{let o=F.toEntry(g.m.find(s=>s.id===r)).content;try{await navigator.clipboard.writeText(o),H(l("\u5DF2\u590D\u5236\u5168\u6587"))}catch{B(l("\u9009\u62E9\u5E76\u590D\u5236"),"<p>"+P(o)+"</p>")}break}case"select":R=!0,O(),r&&je(r);break;case"cancel":R=!1,L.clear(),O();break;case"group":if(!L.size)return H(l("\u8BF7\u5148\u9009\u62E9\u6D88\u606F"));Xe(l("\u65B0\u5EFA\u7AE0\u8282"),"",o=>{k.group(o,[...L]),R=!1,L.clear(),O()});break;case"packs":B(l("\u7AE0\u8282"),w.packs.filter(o=>o.c===g.id).map(o=>M("pack",o.name,"Layers",o.id)).join("")||l("<small>\u901A\u8FC7\u591A\u9009\u521B\u5EFA\u7AE0\u8282</small>"));break;case"pack":{let o=w.packs.find(s=>s.id===r);B(o.name,M("fork",l("\u4ECE\u672C\u7AE0\u8FFD\u95EE"),"GitBranch",r)+M("ungroup",l("\u89E3\u5305\u5E76\u4FDD\u7559\u539F\u6587"),"Layers",r)+g.m.filter(s=>o.ids.includes(s.id)).map(s=>M("jump",F.toEntry(s).content.slice(0,40),"",s.id)).join(""));break}case"fold":{let o=z.delete(r),s=a.getBoundingClientRect().top;k.fold(r,o?!0:void 0);let u=Array.from(Ke.querySelectorAll("[data-act=fold]")).filter(x=>x.dataset.id===r).sort((x,i)=>Math.abs(x.getBoundingClientRect().top-s)-Math.abs(i.getBoundingClientRect().top-s))[0];u&&(E.scrollTop+=u.getBoundingClientRect().top-s);break}case"ungroup":k.unpack(r),y.close();break;case"fork":Xe(l("\u65B0\u5EFA\u5206\u652F"),w.packs.find(o=>o.id===r).name+l(" \xB7 \u8FFD\u95EE"),o=>{z.clear(),k.branch(r,o),E.scrollTop=0});break;case"policy":ha();break;case"mode":r==="custom"?ga():(k.setPolicy({mode:r}),y.close());break;case"use":{let o=Array.from(y.querySelectorAll("input:checked"),s=>s.value);o.length&&(k.setPolicy({mode:"custom",ids:o}),y.close());break}case"preview":{let o=k.context(W.get(g.id));B(l("\u672C\u6B21\u8F93\u5165"),"<small>"+o.sourceIds.length+l(" \u6761\u5386\u53F2 \xB7 ")+o.characters+l(" \u5B57\u7B26 \xB7 \u672C\u5730\u6A21\u62DF</small>")+(o.warnings.length?l("<p>\u6765\u6E90\u5DF2\u4E0D\u53EF\u7528\uFF0C\u5DF2\u8DF3\u8FC7\u3002</p>"):"")+o.messages.map((s,u)=>"<details "+(u===0?"open":"")+"><summary>"+(u+1)+" \xB7 "+(s.role==="user"?l("\u63D0\u95EE"):l("\u56DE\u7B54"))+"</summary><p>"+P(s.content)+"</p></details>").join(""));break}case"send":Ze();break}}catch{H(l("\u64CD\u4F5C\u672A\u5B8C\u6210\uFF0C\u8BF7\u68C0\u67E5\u5B58\u50A8\u7A7A\u95F4\u6216\u91CD\u65B0\u6253\u5F00\u9875\u9762"))}};O();X&&!$&&H(l("\u672C\u6B21\u4F7F\u7528\u4E34\u65F6\u5B58\u50A8"));})();
+/*! Bundled license information:
+
+lucide/dist/esm/defaultAttributes.mjs:
+lucide/dist/esm/createElement.mjs:
+lucide/dist/esm/icons/arrow-up.mjs:
+lucide/dist/esm/icons/book-open.mjs:
+lucide/dist/esm/icons/bookmark.mjs:
+lucide/dist/esm/icons/check-check.mjs:
+lucide/dist/esm/icons/check.mjs:
+lucide/dist/esm/icons/chevron-down.mjs:
+lucide/dist/esm/icons/chevron-right.mjs:
+lucide/dist/esm/icons/compass.mjs:
+lucide/dist/esm/icons/copy.mjs:
+lucide/dist/esm/icons/ellipsis.mjs:
+lucide/dist/esm/icons/git-branch.mjs:
+lucide/dist/esm/icons/layers.mjs:
+lucide/dist/esm/icons/menu.mjs:
+lucide/dist/esm/icons/plus.mjs:
+lucide/dist/esm/icons/search.mjs:
+lucide/dist/esm/icons/x.mjs:
+lucide/dist/esm/lucide.mjs:
+  (**
+   * @license lucide v1.91.0 - ISC
+   *
+   * This source code is licensed under the ISC license.
+   * See the LICENSE file in the root directory of this source tree.
+   *)
+*/
+</script></body></html>
