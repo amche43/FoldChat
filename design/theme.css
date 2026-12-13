@@ -1,0 +1,336 @@
+body.fc-surface,
+body.fc-surface.dark {
+  --bg: var(--fc-paper);
+  --ink: var(--fc-ink);
+  --sub: var(--fc-muted);
+  --line: var(--fc-line);
+  --wash: var(--fc-surface);
+  --accent: var(--fc-action);
+  --tint: var(--fc-soft);
+  --mark: url("data:image/svg+xml,MARK_URI");
+  scrollbar-color: color-mix(in srgb, var(--sub) 32%, transparent) transparent;
+}
+::selection {
+  background: var(--tint);
+  color: var(--accent);
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+#historyPane .sideTitle strong,
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  letter-spacing: -0.6px;
+  font-weight: 730;
+}
+#historyPane .sideTitle strong {
+  font-size: 21px;
+}
+#historyPane .sideTitle strong:before,
+.wordmark:before {
+  content: "";
+  width: 32px;
+  height: 32px;
+  background: var(--mark) center/contain no-repeat;
+  flex: none;
+}
+.wordmark:before {
+  width: 24px;
+  height: 24px;
+}
+.wordmark {
+  gap: 6px;
+}
+.chatName,
+.historyVisible .wordmark,
+.historyVisible header [data-a="drawer"] {
+  display: none;
+}
+.historyVisible .chatName {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.brand {
+  min-width: 0;
+  flex-shrink: 1;
+  overflow: hidden;
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+header .language {
+  background: var(--wash);
+  border: 1px solid var(--line);
+  min-height: 30px;
+  border-radius: 10px;
+  padding: 0 7px;
+}
+header .language:hover,
+.guideVisible .guideToggle {
+  background: var(--tint);
+  color: var(--accent);
+}
+#historyPane .item[data-a="new"],
+.composer button:last-child,
+.primary {
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+#historyPane .item[data-a="new"] {
+  margin-block: 13px 7px;
+  padding-left: 15px;
+}
+#historyPane .item[data-a="new"]:hover,
+.primary:hover {
+  filter: brightness(1.09);
+}
+#historyPane [data-a="marks"] svg,
+[data-a="marks"] svg {
+  color: var(--fc-bookmark);
+}
+#historyPane .node.current,
+.node.current {
+  background: var(--tint);
+  box-shadow: inset 3px 0 var(--accent);
+}
+.node.fork .nodeLabel svg,
+.branchTitle,
+.node.folder svg {
+  color: var(--fc-branch);
+}
+.node.folder svg {
+  color: var(--sub);
+}
+.node.fork .nodeLabel:before {
+  content: "";
+  width: 8px;
+  height: 10px;
+  border: solid var(--fc-branch);
+  border-width: 0 0 1.5px 1.5px;
+  border-radius: 0 0 0 5px;
+  flex: none;
+  opacity: 0.6;
+}
+#sideQ {
+  padding: 9px 13px;
+}
+#sideTree > small {
+  font-weight: 600;
+}
+#guidePane .tabs .on,
+.tabs button.on {
+  color: var(--accent);
+}
+.turnMeter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 6px 12px;
+  font-size: 12px;
+  color: var(--sub);
+}
+.turnMeter b {
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+.turnMeter meter {
+  flex: 1;
+  width: 0;
+  height: 9px;
+  accent-color: var(--accent);
+}
+meter::-webkit-meter-bar {
+  border: none;
+  background: var(--line);
+}
+meter::-webkit-meter-optimum-value {
+  background: var(--accent);
+  border-radius: 9px;
+}
+.outlineItem small {
+  text-align: center;
+  letter-spacing: -0.3px;
+  font:
+    12px/22px ui-monospace,
+    monospace;
+}
+.outlineItem.here small {
+  background: var(--accent);
+  color: var(--bg);
+  border-radius: 7px;
+}
+.bubble {
+  background: var(--tint);
+  border-radius: 19px 19px 5px 19px;
+  padding: 11px 17px;
+}
+article:not(.q) .content > h3:first-child:before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 15px;
+  background: linear-gradient(
+    145deg,
+    var(--accent) 55%,
+    color-mix(in srgb, var(--accent) 50%, var(--bg)) 56%
+  );
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    70% 35%,
+    0 35%,
+    0 55%,
+    78% 55%,
+    45% 91%,
+    0 91%
+  );
+  margin-right: 9px;
+  vertical-align: -1px;
+}
+.actions button:hover,
+.actions .active {
+  background: var(--tint);
+  color: var(--accent);
+}
+.composer {
+  border-radius: 21px;
+  border-color: color-mix(in srgb, var(--line), var(--accent) 13%);
+  box-shadow: var(--fc-shadow);
+}
+.composer:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--tint);
+}
+.composer button:last-child {
+  border-radius: 15px;
+}
+.pack {
+  position: relative;
+  background: var(--tint);
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--bg));
+  border-radius: var(--fc-corner) 0 var(--fc-corner) var(--fc-corner);
+  padding: 7px 18px 7px 2px;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+}
+.pack:after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 17px;
+  height: 17px;
+  border-bottom-left-radius: 5px;
+  background: var(--accent);
+}
+.packBody {
+  min-width: 0;
+  flex: 1;
+  position: relative;
+  padding: 1px 5px;
+}
+.packBody .grow {
+  min-height: 0;
+  padding: 0;
+  font-weight: 650;
+  width: 100%;
+  color: var(--accent);
+}
+.packBody .grow:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.packBody small {
+  display: block;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.pack:hover {
+  border-color: var(--accent);
+}
+.selected,
+.flash {
+  outline-color: var(--accent);
+  background: var(--tint);
+}
+dialog {
+  box-shadow: 0 16px 60px #18143526;
+}
+dialog::backdrop {
+  background: #15143350;
+}
+@media (min-width: 740px) {
+  header {
+    padding: 12px 21px;
+  }
+  .historyVisible header .brand {
+    font-size: 16px;
+  }
+  .guideToggle {
+    border-radius: 13px;
+  }
+  section {
+    line-height: 1.8;
+  }
+  article.q {
+    margin: 21px 0 26px;
+  }
+  .sideTitle {
+    min-height: 42px;
+  }
+}
+@media (max-width: 380px) {
+  .wordmark:before {
+    display: none;
+  }
+  .brand {
+    padding-inline: 3px;
+  }
+  .wordmark {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  button {
+    transition:
+      background-color 0.14s,
+      color 0.14s,
+      box-shadow 0.14s;
+  }
+}
+
+@media (max-width: 430px) {
+  .ctxActions,
+  .ctxTools {
+    flex-wrap: wrap;
+  }
+  .ctxActions button {
+    padding-inline: 10px;
+  }
+}
+@media (min-width: 342px) and (max-width: 380px) {
+  .wordmark:before {
+    display: block;
+    width: 21px;
+    height: 21px;
+  }
+}
+.actions button[data-a="star"].active,
+[data-a="jump"] svg {
+  color: var(--fc-bookmark);
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--sub);
+  opacity: 1;
+}
+.composer textarea {
+  min-height: 44px;
+}

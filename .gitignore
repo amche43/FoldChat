@@ -1,0 +1,8 @@
+node_modules/
+work/
+.env*
+*.log
+outputs/*.zip
+outputs/*.png
+!outputs/Play-ZH.png
+!outputs/Play-EN.png
