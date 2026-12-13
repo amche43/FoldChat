@@ -1,48 +1,43 @@
-# FoldChat V0.9.3
+简体中文 · [English](README.md)
 
-下载仓库 ZIP，解压后用浏览器打开 `outputs/Playground.html`。
+# FoldChat
 
-![Playground](outputs/Play-ZH.png)
+把散落在长对话中的消息收进同一个问题包，保留原来的顺序。需要深入讨论时，从包里开一条分支，发送前查看将带入哪些消息。
 
-[框架接入与性能测试](outputs/GettingStarted.md)
+**[打开交互体验场](https://amche43.github.io/FoldChat/Playground.html)**　·　[完整聊天](https://amche43.github.io/FoldChat/FoldChat.html)　·　[星野手记](https://amche43.github.io/FoldChat/Notebook.html)　·　[设计说明](https://amche43.github.io/FoldChat/Design.html)
 
-[English](outputs/README.en.md) · 简体中文
+[![同一段河岸散步对话的普通视图与折叠视图](outputs/Play-ZH.png)](https://amche43.github.io/FoldChat/Playground.html)
 
-FoldChat 让已有聊天产品把分散的问答整理成问题包，折叠后仍保留原来的顺序。用户可以从包里分出一条追问，在聊天树中重新打开，再通过书签回到原文。产品可以保留自己的界面、存储和模型服务。
+## 试试一次折叠两段讨论
 
-## 从交互体验场开始
+在体验场里点「散步路线」左侧的箭头。第一轮和第三轮会一起展开，夹在中间的摄影讨论留在原位。点问题包的名字继续追问，或从书签「雨天备选」跳回原文。
 
-[打开 Playground](outputs/Playground.html) · [English](outputs/Playground-EN.html)
+演示使用本地模拟回复，无需账号或密钥。切换功能会重建 FoldChat 示例。离线使用时下载并解压仓库，打开 `outputs/Playground.html`。
 
-直接用浏览器打开任一 HTML，文件已内嵌两套宿主。无需联网、安装或 API Key。
+## 在已有界面中接入
 
-1. 对比同一段河岸散步对话。点 FoldChat 中「散步路线」旁的箭头，同步展开第一和第三轮。中间的摄影讨论留在原位。窄屏可切换「普通聊天」与 FoldChat。
-2. 点包名，打开追问分支。也可以在聊天树中直接选择「沿途的咖啡馆」。重置示例后打开书签「雨天备选」，观察如何定位到收起的回答。
-3. 逐项切换六个功能，或全部关闭。平板和桌面预览会从对比切到单窗口。设备模拟使用缩放后的浏览器视口，不模拟硬件或操作系统。窄屏的功能设置在滑杆按钮中。
-4. 选择星野手记，体验它自己的章节和书签。右上「接入代码」展示当前 FoldChat 配置或手记的会话示例。运行代码请使用完整源码包中的本地 SDK。
+保留自己的界面、数据库与模型服务。先看 [原生 JavaScript](https://amche43.github.io/FoldChat/Vanilla.html)、[React](https://amche43.github.io/FoldChat/React.html) 或 [Vue](https://amche43.github.io/FoldChat/Vue.html) 示例。三个界面使用同一份[消息与分组代码](examples/model.js)。
 
-两个对比窗口只有起始消息相同，之后可独立操作。切换功能会重建 FoldChat 窗口，重置或换语言会清空所有预览数据，保留功能选择。体验场不读取正式演示的历史。源码见 playground/ 与 playground.test.mjs。
+在仓库根目录用 Node.js 22 运行以下示例。
 
-[交互设计说明](outputs/Design.html) · [标志](outputs/mark.svg) · [主题变量](outputs/tokens.css)
+```js
+import { core, createSession } from './outputs/foldchat.mjs'
 
-主界面采用折角问题包、分支连线和阅读位置指示。可在设计说明中切换明暗主题。design/theme.css 仅用于主界面，接入时可独立选用 tokens.css。星野手记保留原有样式。
+const initial = core.fromEntries('walk', 'Saturday', [
+  { id: 'q1', turn: 1, role: 'user', content: 'Where do we meet?' },
+  { id: 'q2', turn: 2, role: 'user', content: 'Which lens should I bring?' },
+  { id: 'q3', turn: 3, role: 'user', content: 'What if it rains?' }
+])
+const chat = createSession({ initial })
+chat.group('Walking route', ['q1', 'q3'], { fold: true })
+console.log(chat.rows().map(row => row.p?.name ?? row.m[0].b[0]))
+chat.dispose()
+```
 
-## 两分钟体验
+[接入与性能实测](outputs/GettingStarted.md) · [SDK 0.7.1](outputs/SDK.md) · [模块接口](outputs/Integration.md) · [使用说明](outputs/README.md)
 
-1. 用现代浏览器打开 [FoldChat](outputs/FoldChat.html) 或 [英文入口](outputs/FoldChat-EN.html)。在桌面右侧目录跳到任意一轮，按 Ctrl 或 ⌘ 点击正文，再按 Shift 点击另一条消息，选择整段并归包。手机上可左滑回答打开操作栏。
-2. 打开问题包，继续追问。在左侧聊天树找到新分支，发送前预览上下文。试着对比仅当前分支与包含来源问题包的范围。
-3. 打开 [星野手记](outputs/Notebook.html) 或 [英文入口](outputs/Notebook-EN.html)。从书签跳到折叠的段落，再从「章节 → 行前准备」发起追问。章节与问题包共用组织规则。手记专注阅读和分支，管理功能较少，草稿仅在当前页面保留。
+## 本地验证
 
-主界面宽度小于 740 像素时为单栏，740 至 1119 可切换左右侧栏，1120 起可同时显示三栏。星野手记从 960 起显示常驻导航。主界面支持 Ctrl / ⌘ + K 搜索，Alt + I 打开目录，Alt + B 查看书签，Alt + C 预览上下文。
+安装 Node.js 22 和 Microsoft Edge 后，在仓库根目录执行 `npm ci` 和 `npm run verify`。验证包含独立安装 SDK、类型检查和浏览器交互测试。
 
-顶部可切换语言。入口记忆上次选择，地址末尾加 `?lang=zh` 或 `?lang=en` 可指定启动语言。仅切换界面与带标记且未修改的内置示例。旧会话、用户内容和自定义名称保留原文。两个产品分别使用 IndexedDB 和 localStorage，本地文件的存储范围取决于浏览器。演示为本地模拟回复，无需密钥。
-
-## 开发
-
-[审查报告](outputs/Audit.md) · [本地 SDK](outputs/foldchat-sdk-0.7.1.tgz) · [TypeScript 示例](outputs/consumer.mts)
-
-源码包解压后执行 npm ci 和 npm run verify，可构建、打包、在新目录离线安装 SDK 并运行回归。
-
-阅读 [SDK](outputs/SDK.md) 和 [模块接入](outputs/Integration.md)。在源码根目录使用 Node 22 和 Edge，依次运行 `npm ci`、`npm run build`、`npm run check`、`npm run check:host`、`npm run test:consumer`、`npm test`。主界面见 app.ts，第二套接入见 notebook/host.ts，语言资源见 locale/。
-
-V0.9.3 随附 SDK 0.7.1。下一阶段准备双语发布资料。示例、帮助和发布介绍将同步提供中英文。尚未发布到 npm，公开授权待定。
+SDK 随仓库提供，尚未发布到 npm。项目尚未指定开源许可证。第三方许可见 outputs 目录。
